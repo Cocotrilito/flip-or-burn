@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c5ynn02dn3lht"]
+
+[ext_resource type="Script" uid="uid://b6rmwmdxhu652" path="res://player.gd" id="1_mrp8g"]
+[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_2b6py"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(487.44824, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
+size = Vector2(150, 129)
+
+[node name="Kitchen" type="Node2D" unique_id=1897652023]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1021688996]
+position = Vector2(0, 640)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Floor" unique_id=1331462825]
+position = Vector2(1446.4482, 48.289795)
+color = Color(0.5409905, 0.5409905, 0.5409905, 1)
+polygon = PackedVector2Array(-679.1922, -122.53775, 559.4983, -124.289795, 566.50653, 68.434326, 566.50653, 68.434326, -684.44824, 68.434326, -684.44824, 68.434326)
+uv = PackedVector2Array(-722.8467, -113.217575, 654.8966, -115.16629, 662.6915, 99.19263, 662.6915, 99.19263, -728.6928, 99.19263, -728.6928, 99.19263)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=35555411]
+position = Vector2(217.5, -31)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Polygon2D" type="Polygon2D" parent="Floor" unique_id=745298235]
+position = Vector2(-114, 55)
+color = Color(0.5409905, 0.5409905, 0.5409905, 1)
+polygon = PackedVector2Array(-679.1922, -122.53775, 559.4983, -124.289795, 566.50653, 68.434326, 566.50653, 68.434326, -684.44824, 68.434326, -684.44824, 68.434326)
+uv = PackedVector2Array(-722.8467, -113.217575, 654.8966, -115.16629, 662.6915, 99.19263, 662.6915, 99.19263, -728.6928, 99.19263, -728.6928, 99.19263)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor" unique_id=146080215]
+position = Vector2(1010, -31)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1463194853]
+position = Vector2(0, 495)
+script = ExtResource("1_mrp8g")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=38395065]
+texture = ExtResource("2_2b6py")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2055636333]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_1hwe8")
