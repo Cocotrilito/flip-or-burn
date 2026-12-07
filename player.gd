@@ -21,6 +21,18 @@ func _physics_process(delta):
 			velocity.y = lerp(-495, -1200,jump_charge / 0.5)
 			velocity.x = facing_direction * lerp(200, 500, jump_charge / 0.5)
 			jump_charge = 0.0
-			
-	
 	move_and_slide()
+	queue_redraw()
+
+func _draw():
+	if is_on_floor() and Input.is_action_pressed("jump"):
+		var jump_x = facing_direction * lerp(200.0, 500.0, jump_charge / 0.5)
+		var jump_y = lerp(-495.0, -1200.0, jump_charge / 0.5)
+		
+		for i in range(1, 13):
+			var time = i * 0.05
+			
+			var point_x = jump_x * time
+			var point_y = jump_y * time + 0.5 * 2000.0 * time 
+			draw_circle(Vector2(point_x, point_y), 4.0, Color.GREEN)
+	for 
