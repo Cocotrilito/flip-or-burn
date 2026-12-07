@@ -33,6 +33,6 @@ func _draw():
 			var time = i * 0.05
 			
 			var point_x = jump_x * time
-			var point_y = jump_y * time + 0.5 * 2000.0 * time 
+			var point_y = jump_y * time + 0.5 * 2000.0 * time * time
 			draw_circle(Vector2(point_x, point_y), 4.0, Color.GREEN)
-	for 
+	
