@@ -44,3 +44,5 @@ texture = ExtResource("2_2b6py")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2055636333]
 position = Vector2(2, 0)
 shape = SubResource("RectangleShape2D_1hwe8")
+
+[node name="TrajectoryRay" type="RayCast2D" parent="Player" unique_id=1764930147]
