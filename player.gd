@@ -5,7 +5,14 @@ var bottom_side = 0
 var jump_charge = 0.0
 var facing_direction = 1.0
 var trajectory_points = []
+
+# calor
+var heat_side_1 = 0.0
+var heat_side_0 = 0.0
+var on_hot_surface = false
+
 @onready var trajectory_ray: RayCast2D = $TrajectoryRay
+@onready var sprite: Sprite2D = $Sprite2D
 
 func _physics_process(delta):
 	var direction = Input.get_axis("move_left", "move_right")
@@ -13,6 +20,35 @@ func _physics_process(delta):
 	velocity.y += 2000.0 * delta
 	
 	if is_on_floor():
+		if on_hot_surface:
+			if bottom_side == 0:
+				heat_side_0 += delta
+			elif bottom_side == 1:
+				heat_side_1 += delta
+		
+		
+		if heat_side_0 >= 8.0 or heat_side_1 >= 8.0:
+			get_tree().reload_current_scene()
+			return
+		
+		var current_heat 
+		
+		if bottom_side == 0:
+			current_heat = heat_side_0 
+		else:
+			current_heat = heat_side_1
+		
+		if current_heat < 2.0:
+			sprite.modulate = Color.WHITE
+		elif current_heat < 4.0:
+			sprite.modulate = Color.YELLOW
+		elif current_heat < 6.0:
+			sprite.modulate = Color.ORANGE
+		else:
+			sprite.modulate = Color.RED
+		
+		
+		
 		if not Input.is_action_pressed("jump") and not Input.is_action_just_released("jump"):
 			velocity.x = direction * 50.0
 			if direction != 0:
@@ -30,9 +66,20 @@ func _physics_process(delta):
 			jump_charge = 0.0
 			bottom_side = 1 - bottom_side
 			print("cara de abajo", bottom_side)
+			sprite.flip_v = bottom_side == 1
 	move_and_slide()
 	
 	trajectory_points.clear()
+	
+	on_hot_surface = false
+	
+	for i in range(get_slide_collision_count()):
+		var collision = get_slide_collision(i)
+		var surface = collision.get_collider()
+		
+		if surface.is_in_group("hot_surface"):
+			on_hot_surface = true
+			
 	
 	if is_on_floor() and Input.is_action_pressed("jump") and jump_charge >= 0.05:
 		var jump_x = facing_direction * lerp(200.0, 500.0, jump_charge / 0.5)
@@ -68,4 +115,3 @@ func _draw():
 		var dot_color = Color(1.0, 0.8, 0.3, opacity_dots)
 		
 		draw_circle(trajectory_points[index], dot_size, dot_color)
-	

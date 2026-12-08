@@ -11,26 +11,16 @@ size = Vector2(150, 129)
 
 [node name="Kitchen" type="Node2D" unique_id=1897652023]
 
-[node name="Floor" type="StaticBody2D" parent="." unique_id=1021688996]
+[node name="Floor_kitchen" type="StaticBody2D" parent="." unique_id=1021688996 groups=["hot_surface"]]
 position = Vector2(0, 640)
 
-[node name="Polygon2D2" type="Polygon2D" parent="Floor" unique_id=1331462825]
+[node name="hot_surface" type="Polygon2D" parent="Floor_kitchen" unique_id=1331462825]
 position = Vector2(1446.4482, 48.289795)
 color = Color(0.5409905, 0.5409905, 0.5409905, 1)
 polygon = PackedVector2Array(-679.1922, -122.53775, 559.4983, -124.289795, 566.50653, 68.434326, 566.50653, 68.434326, -684.44824, 68.434326, -684.44824, 68.434326)
 uv = PackedVector2Array(-722.8467, -113.217575, 654.8966, -115.16629, 662.6915, 99.19263, 662.6915, 99.19263, -728.6928, 99.19263, -728.6928, 99.19263)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=35555411]
-position = Vector2(217.5, -31)
-shape = SubResource("RectangleShape2D_mo03n")
-
-[node name="Polygon2D" type="Polygon2D" parent="Floor" unique_id=745298235]
-position = Vector2(-114, 55)
-color = Color(0.5409905, 0.5409905, 0.5409905, 1)
-polygon = PackedVector2Array(-679.1922, -122.53775, 559.4983, -124.289795, 566.50653, 68.434326, 566.50653, 68.434326, -684.44824, 68.434326, -684.44824, 68.434326)
-uv = PackedVector2Array(-722.8467, -113.217575, 654.8966, -115.16629, 662.6915, 99.19263, 662.6915, 99.19263, -728.6928, 99.19263, -728.6928, 99.19263)
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor" unique_id=146080215]
+[node name="hot_surface2" type="CollisionShape2D" parent="Floor_kitchen" unique_id=146080215]
 position = Vector2(1010, -31)
 shape = SubResource("RectangleShape2D_mo03n")
 
@@ -46,3 +36,15 @@ position = Vector2(2, 0)
 shape = SubResource("RectangleShape2D_1hwe8")
 
 [node name="TrajectoryRay" type="RayCast2D" parent="Player" unique_id=1764930147]
+
+[node name="Floor_cool" type="StaticBody2D" parent="." unique_id=453912801]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor_cool" unique_id=35555411]
+position = Vector2(217.5, 609)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Cool" type="Polygon2D" parent="Floor_cool" unique_id=745298235]
+position = Vector2(-114, 695)
+color = Color(0.5409905, 0.5409905, 0.5409905, 1)
+polygon = PackedVector2Array(-679.1922, -122.53775, 559.4983, -124.289795, 566.50653, 68.434326, 566.50653, 68.434326, -684.44824, 68.434326, -684.44824, 68.434326)
+uv = PackedVector2Array(-722.8467, -113.217575, 654.8966, -115.16629, 662.6915, 99.19263, 662.6915, 99.19263, -728.6928, 99.19263, -728.6928, 99.19263)
