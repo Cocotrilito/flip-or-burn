@@ -1,50 +1,43 @@
-[gd_scene format=3 uid="uid://c5ynn02dn3lht"]
+[gd_scene format=3 uid="uid://dem7t2wn8a4v8"]
 
-[ext_resource type="Script" uid="uid://b6rmwmdxhu652" path="res://player.gd" id="1_mrp8g"]
+[ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_mrp8g"]
 [ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_2b6py"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
-size = Vector2(487.44824, 82)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mrp8g"]
+size = Vector2(792, 82)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
-size = Vector2(150, 129)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2b6py"]
+size = Vector2(792, 763)
 
-[node name="Kitchen" type="Node2D" unique_id=1897652023]
+[node name="Kitchen" type="Node2D" unique_id=1006147284]
 
-[node name="Floor_kitchen" type="StaticBody2D" parent="." unique_id=1021688996 groups=["hot_surface"]]
-position = Vector2(0, 640)
+[node name="Player" parent="." unique_id=651997628 instance=ExtResource("1_mrp8g")]
+position = Vector2(-162, 56)
 
-[node name="hot_surface" type="Polygon2D" parent="Floor_kitchen" unique_id=1331462825]
-position = Vector2(1446.4482, 48.289795)
-color = Color(0.5409905, 0.5409905, 0.5409905, 1)
-polygon = PackedVector2Array(-679.1922, -122.53775, 559.4983, -124.289795, 566.50653, 68.434326, 566.50653, 68.434326, -684.44824, 68.434326, -684.44824, 68.434326)
-uv = PackedVector2Array(-722.8467, -113.217575, 654.8966, -115.16629, 662.6915, 99.19263, 662.6915, 99.19263, -728.6928, 99.19263, -728.6928, 99.19263)
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=440669322]
+limit_left = -750
 
-[node name="hot_surface2" type="CollisionShape2D" parent="Floor_kitchen" unique_id=146080215]
-position = Vector2(1010, -31)
-shape = SubResource("RectangleShape2D_mo03n")
+[node name="Hot" type="StaticBody2D" parent="." unique_id=753067307 groups=["hot_surface"]]
+position = Vector2(-393, 970)
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1463194853]
-position = Vector2(0, 495)
-script = ExtResource("1_mrp8g")
-
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=38395065]
+[node name="Sprite2D2" type="Sprite2D" parent="Hot" unique_id=1114246831]
+position = Vector2(290, -304)
+scale = Vector2(6.170938, -0.56410503)
 texture = ExtResource("2_2b6py")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2055636333]
-position = Vector2(2, 0)
-shape = SubResource("RectangleShape2D_1hwe8")
+[node name="hot_surface2" type="CollisionShape2D" parent="Hot" unique_id=320645437]
+position = Vector2(285, -299)
+shape = SubResource("RectangleShape2D_mrp8g")
 
-[node name="TrajectoryRay" type="RayCast2D" parent="Player" unique_id=1764930147]
+[node name="Cool" type="StaticBody2D" parent="." unique_id=1700471745]
+position = Vector2(-628, -9)
+scale = Vector2(0.32, 1)
 
-[node name="Floor_cool" type="StaticBody2D" parent="." unique_id=453912801]
+[node name="Sprite2D" type="Sprite2D" parent="Cool" unique_id=1701594212]
+position = Vector2(-34.374977, 244.99998)
+scale = Vector2(6.2805815, -6.774756)
+texture = ExtResource("2_2b6py")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor_cool" unique_id=35555411]
-position = Vector2(217.5, 609)
-shape = SubResource("RectangleShape2D_mo03n")
-
-[node name="Cool" type="Polygon2D" parent="Floor_cool" unique_id=745298235]
-position = Vector2(-114, 695)
-color = Color(0.5409905, 0.5409905, 0.5409905, 1)
-polygon = PackedVector2Array(-679.1922, -122.53775, 559.4983, -124.289795, 566.50653, 68.434326, 566.50653, 68.434326, -684.44824, 68.434326, -684.44824, 68.434326)
-uv = PackedVector2Array(-722.8467, -113.217575, 654.8966, -115.16629, 662.6915, 99.19263, 662.6915, 99.19263, -728.6928, 99.19263, -728.6928, 99.19263)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cool" unique_id=1131775556]
+position = Vector2(-19, 292.5)
+shape = SubResource("RectangleShape2D_2b6py")

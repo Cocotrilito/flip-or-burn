@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://c5ynn02dn3lht"]
+
+[ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_hb1qy"]
+[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_0hx7n"]
+[ext_resource type="Script" uid="uid://j6582gxbwe0a" path="res://scenes/death_zone.gd" id="3_gyppu"]
+[ext_resource type="Script" uid="uid://b42y7ky7ascu3" path="res://scenes/goal.gd" id="4_v15vx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(792, 82)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mo03n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
+size = Vector2(67, 208)
+
+[node name="Level1" type="Node2D" unique_id=1897652023]
+
+[node name="Player" parent="." unique_id=651997628 groups=["Player"] instance=ExtResource("1_hb1qy")]
+position = Vector2(85, 494)
+
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=773473429]
+position = Vector2(0, -178)
+limit_left = -150
+limit_right = 3635
+drag_vertical_enabled = true
+drag_top_margin = 1.0
+drag_bottom_margin = 1.0
+
+[node name="Hot" type="StaticBody2D" parent="." unique_id=1021688996 groups=["hot_surface"]]
+position = Vector2(-457, 914)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Hot" unique_id=1591398671]
+position = Vector2(290, -304)
+scale = Vector2(6.170938, -0.56410503)
+texture = ExtResource("2_0hx7n")
+
+[node name="hot_surface2" type="CollisionShape2D" parent="Hot" unique_id=146080215]
+position = Vector2(285, -299)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Hot2" type="StaticBody2D" parent="." unique_id=1356704562 groups=["hot_surface"]]
+position = Vector2(988, 914)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Hot2" unique_id=1367714793]
+position = Vector2(290, -304)
+scale = Vector2(6.170938, -0.56410503)
+texture = ExtResource("2_0hx7n")
+
+[node name="hot_surface2" type="CollisionShape2D" parent="Hot2" unique_id=374678955]
+position = Vector2(285, -299)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Hot3" type="StaticBody2D" parent="." unique_id=1654504576 groups=["hot_surface"]]
+position = Vector2(1815, 697)
+scale = Vector2(0.16000003, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Hot3" unique_id=1627139248]
+position = Vector2(290, -304)
+scale = Vector2(6.170938, -0.56410503)
+texture = ExtResource("2_0hx7n")
+
+[node name="hot_surface2" type="CollisionShape2D" parent="Hot3" unique_id=1883200957]
+position = Vector2(285, -299)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Hot4" type="StaticBody2D" parent="." unique_id=109731687 groups=["hot_surface"]]
+position = Vector2(2065, 697)
+scale = Vector2(0.16000003, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Hot4" unique_id=1876484511]
+position = Vector2(290, -304)
+scale = Vector2(6.170938, -0.56410503)
+texture = ExtResource("2_0hx7n")
+
+[node name="hot_surface2" type="CollisionShape2D" parent="Hot4" unique_id=2110436882]
+position = Vector2(285, -299)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Hot5" type="StaticBody2D" parent="." unique_id=1972053140 groups=["hot_surface"]]
+position = Vector2(2362, 608)
+scale = Vector2(0.16000003, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Hot5" unique_id=810594277]
+position = Vector2(290, -304)
+scale = Vector2(6.170938, -0.56410503)
+texture = ExtResource("2_0hx7n")
+
+[node name="hot_surface2" type="CollisionShape2D" parent="Hot5" unique_id=1132454854]
+position = Vector2(285, -299)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Cool" type="StaticBody2D" parent="." unique_id=453912801]
+position = Vector2(525, -9)
+scale = Vector2(0.32, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Cool" unique_id=1695156887]
+position = Vector2(-26, 631)
+scale = Vector2(6.170938, -0.56410503)
+texture = ExtResource("2_0hx7n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cool" unique_id=35555411]
+position = Vector2(-19, 633)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Cool3" type="StaticBody2D" parent="." unique_id=901760503]
+position = Vector2(3074.9998, -412)
+scale = Vector2(1.1423999, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Cool3" unique_id=918311730]
+position = Vector2(-26, 631)
+scale = Vector2(6.170938, -0.56410503)
+texture = ExtResource("2_0hx7n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cool3" unique_id=245416690]
+position = Vector2(-19, 633)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Cool2" type="StaticBody2D" parent="." unique_id=1434987817]
+position = Vector2(1279, -225)
+scale = Vector2(0.32, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Cool2" unique_id=57986700]
+position = Vector2(-26, 631)
+scale = Vector2(6.170938, -0.56410503)
+texture = ExtResource("2_0hx7n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cool2" unique_id=1796056303]
+position = Vector2(-19, 633)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="DeathZone" type="Area2D" parent="." unique_id=1390187873]
+script = ExtResource("3_gyppu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=1050052197]
+position = Vector2(0, 731)
+shape = SubResource("WorldBoundaryShape2D_mo03n")
+
+[node name="Goal" type="Area2D" parent="." unique_id=175821077]
+position = Vector2(3515, -11)
+script = ExtResource("4_v15vx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=267090455]
+position = Vector2(24, 94)
+shape = SubResource("RectangleShape2D_1hwe8")
+
+[connection signal="body_entered" from="DeathZone" to="DeathZone" method="_on_body_entered"]
+[connection signal="body_entered" from="Goal" to="Goal" method="_on_body_entered"]

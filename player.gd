@@ -23,9 +23,15 @@ func _physics_process(delta):
 		if on_hot_surface:
 			if bottom_side == 0:
 				heat_side_0 += delta
+				heat_side_1 = max(heat_side_1 - delta * 0.25, 0.0)
 			elif bottom_side == 1:
 				heat_side_1 += delta
-		
+				heat_side_0 = max(heat_side_0 - delta * 0.25, 0.0)
+		else:
+				heat_side_1 = max(heat_side_1 - delta * 0.05, 0.0)
+				heat_side_0 = max(heat_side_0 - delta * 0.05, 0.0)
+		print("heat: ", heat_side_0)
+		print("otrolado: ", heat_side_1)
 		
 		if heat_side_0 >= 8.0 or heat_side_1 >= 8.0:
 			get_tree().reload_current_scene()
@@ -115,3 +121,7 @@ func _draw():
 		var dot_color = Color(1.0, 0.8, 0.3, opacity_dots)
 		
 		draw_circle(trajectory_points[index], dot_size, dot_color)
+
+
+func _on_goal_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
