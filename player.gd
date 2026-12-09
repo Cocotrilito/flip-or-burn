@@ -30,9 +30,7 @@ func _physics_process(delta):
 		else:
 				heat_side_1 = max(heat_side_1 - delta * 0.05, 0.0)
 				heat_side_0 = max(heat_side_0 - delta * 0.05, 0.0)
-		print("heat: ", heat_side_0)
-		print("otrolado: ", heat_side_1)
-		
+
 		if heat_side_0 >= 8.0 or heat_side_1 >= 8.0:
 			get_tree().reload_current_scene()
 			return

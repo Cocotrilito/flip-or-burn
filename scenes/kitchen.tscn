@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://dem7t2wn8a4v8"]
 
+[ext_resource type="Script" uid="uid://utb06pa7jxg2" path="res://scenes/kitchen.gd" id="1_2b6py"]
 [ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_mrp8g"]
 [ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_2b6py"]
+[ext_resource type="PackedScene" uid="uid://b75n0qtrouggr" path="res://scenes/knife.tscn" id="4_ibrlr"]
+[ext_resource type="PackedScene" uid="uid://wqh51p4hm1n8" path="res://scenes/normal.tscn" id="4_v3ycp"]
+[ext_resource type="Script" uid="uid://j6582gxbwe0a" path="res://scenes/death_zone.gd" id="5_v3ycp"]
+[ext_resource type="PackedScene" uid="uid://82103oomsy5u" path="res://scenes/hot_2.tscn" id="6_g3o0j"]
+[ext_resource type="Script" uid="uid://b42y7ky7ascu3" path="res://scenes/goal.gd" id="7_58u3k"]
+[ext_resource type="PackedScene" uid="uid://dnqd4hdqkh1jt" path="res://scenes/FallingKnife.tscn" id="9_mwmjw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mrp8g"]
 size = Vector2(792, 82)
@@ -9,13 +16,86 @@ size = Vector2(792, 82)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2b6py"]
 size = Vector2(792, 763)
 
+[sub_resource type="Animation" id="Animation_2b6py"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Knife:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(294, -379)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Knife/HitBox/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_bems3"]
+resource_name = "knife_fall"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Knife:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.73333335, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(100, -379), Vector2(100, 556)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Knife/HitBox/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.73, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v3ycp"]
+_data = {
+&"RESET": SubResource("Animation_2b6py"),
+&"knife_fall": SubResource("Animation_bems3")
+}
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g3o0j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ibrlr"]
+size = Vector2(67, 208)
+
 [node name="Kitchen" type="Node2D" unique_id=1006147284]
+process_physics_priority = 1
+script = ExtResource("1_2b6py")
 
 [node name="Player" parent="." unique_id=651997628 instance=ExtResource("1_mrp8g")]
-position = Vector2(-162, 56)
+position = Vector2(-361, 240)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=440669322]
-limit_left = -750
+position = Vector2(63, -180)
+process_callback = 0
+limit_left = -757
+limit_top = -9999904
+limit_right = 9999993
+limit_bottom = 10000096
 
 [node name="Hot" type="StaticBody2D" parent="." unique_id=753067307 groups=["hot_surface"]]
 position = Vector2(-393, 970)
@@ -41,3 +121,85 @@ texture = ExtResource("2_2b6py")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cool" unique_id=1131775556]
 position = Vector2(-19, 292.5)
 shape = SubResource("RectangleShape2D_2b6py")
+
+[node name="Knife" parent="." unique_id=1148894466 instance=ExtResource("4_ibrlr")]
+position = Vector2(294, -379)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1538534566]
+libraries/ = SubResource("AnimationLibrary_v3ycp")
+
+[node name="Normal" parent="." unique_id=991370493 instance=ExtResource("4_v3ycp")]
+position = Vector2(1743, 649)
+
+[node name="DeathZone" type="Area2D" parent="." unique_id=2133871123]
+position = Vector2(2, 0)
+script = ExtResource("5_v3ycp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=1318557415]
+position = Vector2(0, 731)
+shape = SubResource("WorldBoundaryShape2D_g3o0j")
+
+[node name="Normal2" parent="." unique_id=950606340 instance=ExtResource("4_v3ycp")]
+position = Vector2(2216, 463)
+scale = Vector2(0.36000246, 1)
+
+[node name="Normal3" parent="." unique_id=239000050 instance=ExtResource("4_v3ycp")]
+position = Vector2(653, 288)
+scale = Vector2(0.6399976, 1)
+
+[node name="Normal4" parent="." unique_id=2061980560 instance=ExtResource("4_v3ycp")]
+position = Vector2(1416, 247)
+
+[node name="Normal5" parent="." unique_id=1566721427 instance=ExtResource("4_v3ycp")]
+position = Vector2(3706, 14)
+
+[node name="Hot2" parent="." unique_id=1275312706 instance=ExtResource("6_g3o0j")]
+position = Vector2(1318, 219)
+
+[node name="Hot3" parent="." unique_id=193688539 instance=ExtResource("6_g3o0j")]
+position = Vector2(710, 651)
+scale = Vector2(-5.374507, 2.1391046)
+
+[node name="Hot4" parent="." unique_id=1795366675 instance=ExtResource("6_g3o0j")]
+position = Vector2(1163, 492)
+
+[node name="Hot5" parent="." unique_id=1525338502 instance=ExtResource("6_g3o0j")]
+position = Vector2(1928, 461)
+
+[node name="Hot6" parent="." unique_id=1021685730 instance=ExtResource("6_g3o0j")]
+position = Vector2(2768, 304)
+
+[node name="Hot7" parent="." unique_id=904821775 instance=ExtResource("6_g3o0j")]
+position = Vector2(2581, 307)
+
+[node name="Hot8" parent="." unique_id=447635946 instance=ExtResource("6_g3o0j")]
+position = Vector2(2960, 304)
+
+[node name="Hot9" parent="." unique_id=723838735 instance=ExtResource("6_g3o0j")]
+position = Vector2(3541, 178)
+
+[node name="Goal" type="Area2D" parent="." unique_id=193771158]
+position = Vector2(3707, -194)
+script = ExtResource("7_58u3k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=2054551108]
+position = Vector2(24, 94)
+shape = SubResource("RectangleShape2D_ibrlr")
+
+[node name="Node2D" parent="." unique_id=1989815353 instance=ExtResource("9_mwmjw")]
+position = Vector2(404, -26)
+
+[node name="Node2D2" parent="." unique_id=1062489808 instance=ExtResource("9_mwmjw")]
+position = Vector2(1762, -423)
+
+[node name="Node2D3" parent="." unique_id=1677576194 instance=ExtResource("9_mwmjw")]
+position = Vector2(1024, -16)
+
+[node name="Node2D4" parent="." unique_id=2137421477 instance=ExtResource("9_mwmjw")]
+position = Vector2(2815, -361)
+
+[node name="Node2D5" parent="." unique_id=435203053 instance=ExtResource("9_mwmjw")]
+position = Vector2(2998, -358)
+
+[connection signal="body_entered" from="DeathZone" to="DeathZone" method="_on_body_entered"]
+[connection signal="body_entered" from="Goal" to="Goal" method="_on_body_entered"]

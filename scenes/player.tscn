@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_2b6py"]
 radius = 62.649822
 
-[node name="Player" type="CharacterBody2D" unique_id=651997628]
+[node name="Player" type="CharacterBody2D" unique_id=651997628 groups=["Player"]]
 script = ExtResource("1_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2146326711]

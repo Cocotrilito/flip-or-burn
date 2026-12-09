@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b75n0qtrouggr"]
+
+[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="1_ufhdc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(58, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
+size = Vector2(35, 151)
+
+[node name="Knife" type="Node2D" unique_id=1148894466]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1426067161]
+position = Vector2(2, 1)
+scale = Vector2(0.44, 1)
+texture = ExtResource("1_ufhdc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1901025912]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1745640428]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=504432068]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=2100842894]
+position = Vector2(-3, 10)
+shape = SubResource("RectangleShape2D_1hwe8")
+disabled = true

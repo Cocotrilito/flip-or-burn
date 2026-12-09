@@ -15,7 +15,7 @@ size = Vector2(67, 208)
 
 [node name="Level1" type="Node2D" unique_id=1897652023]
 
-[node name="Player" parent="." unique_id=651997628 groups=["Player"] instance=ExtResource("1_hb1qy")]
+[node name="Player" parent="." unique_id=651997628 instance=ExtResource("1_hb1qy")]
 position = Vector2(85, 494)
 
 [node name="Camera2D2" type="Camera2D" parent="Player" unique_id=773473429]
@@ -138,6 +138,7 @@ shape = SubResource("WorldBoundaryShape2D_mo03n")
 [node name="Goal" type="Area2D" parent="." unique_id=175821077]
 position = Vector2(3515, -11)
 script = ExtResource("4_v15vx")
+next_scene = "uid://dem7t2wn8a4v8"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=267090455]
 position = Vector2(24, 94)

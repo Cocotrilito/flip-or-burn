@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://dnqd4hdqkh1jt"]
+
+[ext_resource type="Script" uid="uid://b16cjswtgwny0" path="res://scenes/falling_knife.gd" id="1_0pmop"]
+[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="1_wi3lh"]
+
+[sub_resource type="Animation" id="Animation_0pmop"]
+resource_name = "Falling_Knife"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blade/HitBox/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13791871, 1.4974884, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Blade:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0062741265, 0.14430492, 1.486968, 2.0077205, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 8), Vector2(0, 587), Vector2(0, 587), Vector2(0, 8), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vf1ya"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blade/HitBox/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Blade:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -613.49176)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ekteu"]
+_data = {
+&"Falling_Knife": SubResource("Animation_0pmop"),
+&"RESET": SubResource("Animation_vf1ya")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(20, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
+size = Vector2(9, 153.5)
+
+[node name="Node2D" type="Node2D" unique_id=1989815353]
+script = ExtResource("1_0pmop")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=504451138]
+libraries/ = SubResource("AnimationLibrary_ekteu")
+
+[node name="Blade" type="Node2D" parent="." unique_id=1698262541]
+position = Vector2(0, -613.49176)
+
+[node name="Sprite2D" type="Sprite2D" parent="Blade" unique_id=2147110182]
+position = Vector2(0.5, 26.5)
+scale = Vector2(0.14843751, 0.5859375)
+texture = ExtResource("1_wi3lh")
+
+[node name="HitBox" type="Area2D" parent="Blade" unique_id=1371437561]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blade/HitBox" unique_id=994106923]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_mo03n")
+disabled = true
+
+[node name="Trigger" type="Area2D" parent="." unique_id=1699567181]
+position = Vector2(-68, 604)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=631275358]
+position = Vector2(5.5, -35.25)
+shape = SubResource("RectangleShape2D_1hwe8")
+
+[connection signal="body_entered" from="Blade/HitBox" to="." method="_on_hit_box_body_entered"]
+[connection signal="body_entered" from="Trigger" to="." method="_on_trigger_body_entered"]
