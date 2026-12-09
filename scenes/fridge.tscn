@@ -3,9 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_ipvyg"]
 [ext_resource type="PackedScene" uid="uid://wqh51p4hm1n8" path="res://scenes/normal.tscn" id="2_sp1gv"]
 [ext_resource type="PackedScene" uid="uid://dute44wekbdpl" path="res://scenes/gyoza.tscn" id="3_buvrw"]
+[ext_resource type="PackedScene" uid="uid://82103oomsy5u" path="res://scenes/hot_2.tscn" id="4_husjh"]
+[ext_resource type="PackedScene" uid="uid://bsu51yfvirr" path="res://scenes/breakable_ice.tscn" id="5_c4248"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
-size = Vector2(522.7779, 309.5)
+size = Vector2(522.7779, 195.5)
 
 [node name="Node2D" type="Node2D" unique_id=1380984815]
 
@@ -15,13 +17,12 @@ position = Vector2(65, 497)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1781519539]
 position = Vector2(63, -180)
 process_callback = 0
-limit_left = 0
+limit_left = -100
 limit_top = -9999904
-limit_right = 9999993
-limit_bottom = 10000096
+limit_right = 2572
+limit_bottom = 649
 drag_vertical_enabled = true
 drag_top_margin = 1.0
-drag_bottom_margin = 1.0
 
 [node name="Normal" parent="." unique_id=991370493 instance=ExtResource("2_sp1gv")]
 position = Vector2(12, 573)
@@ -30,20 +31,79 @@ position = Vector2(12, 573)
 position = Vector2(529, 571)
 scale = Vector2(1.8, 1)
 
+[node name="Normal4" parent="." unique_id=1221882112 instance=ExtResource("2_sp1gv")]
+position = Vector2(1176, 381)
+scale = Vector2(1.8, 1)
+
+[node name="Normal10" parent="." unique_id=1290743346 instance=ExtResource("2_sp1gv")]
+position = Vector2(1322, -146)
+scale = Vector2(0.6740111, 0.7740717)
+
+[node name="Normal12" parent="." unique_id=165549373 instance=ExtResource("2_sp1gv")]
+position = Vector2(596, -532)
+scale = Vector2(0.6740111, 0.7740717)
+
+[node name="Normal13" parent="." unique_id=180911103 instance=ExtResource("2_sp1gv")]
+position = Vector2(1205, -741)
+scale = Vector2(1.0170702, 0.8647302)
+
 [node name="Normal2" parent="." unique_id=485673035 instance=ExtResource("2_sp1gv")]
 position = Vector2(-352.00003, 557)
-scale = Vector2(1.0143497, -8.381846)
+scale = Vector2(1.0143497, -31.741848)
+
+[node name="Normal9" parent="." unique_id=1821448945 instance=ExtResource("2_sp1gv")]
+position = Vector2(2401, 648.00006)
+scale = Vector2(1.0143497, -31.741848)
 
 [node name="windzone" type="Area2D" parent="." unique_id=1082976780]
 position = Vector2(529, 461)
 scale = Vector2(1.8, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="windzone" unique_id=441316980]
-position = Vector2(85.83325, -59.25)
+position = Vector2(85.83325, -2.25)
 shape = SubResource("RectangleShape2D_mo03n")
 
 [node name="gyoza" parent="." unique_id=1949992438 instance=ExtResource("3_buvrw")]
-position = Vector2(341, 540)
+position = Vector2(779, 530)
+
+[node name="gyoza2" parent="." unique_id=97509903 instance=ExtResource("3_buvrw")]
+position = Vector2(2104, 148)
+
+[node name="Hot2" parent="." unique_id=1275312706 instance=ExtResource("4_husjh")]
+position = Vector2(68, -220)
+scale = Vector2(2.7441554, 2.7108772)
+
+[node name="Hot3" parent="." unique_id=115029984 instance=ExtResource("4_husjh")]
+position = Vector2(2113, -812)
+scale = Vector2(4.08, 1.64)
+
+[node name="Hot4" parent="." unique_id=369749426 instance=ExtResource("4_husjh")]
+position = Vector2(2103, 180)
+scale = Vector2(5.064749, 2.6790931)
+
+[node name="Hot5" parent="." unique_id=1537319797 instance=ExtResource("4_husjh")]
+position = Vector2(1962, -1325.0001)
+scale = Vector2(1.3447489, 1.319093)
+
+[node name="BreakableIce" parent="." unique_id=1084603138 instance=ExtResource("5_c4248")]
+position = Vector2(434, -79)
+
+[node name="BreakableIce2" parent="." unique_id=1423314427 instance=ExtResource("5_c4248")]
+position = Vector2(703, -79)
+
+[node name="BreakableIce3" parent="." unique_id=320682154 instance=ExtResource("5_c4248")]
+position = Vector2(967, -79)
+
+[node name="BreakableIce4" parent="." unique_id=22810076 instance=ExtResource("5_c4248")]
+position = Vector2(1361, -1067)
+scale = Vector2(1.6400096, 0.39999998)
+
+[node name="BreakableIce5" parent="." unique_id=447531513 instance=ExtResource("5_c4248")]
+position = Vector2(2276, -1304)
+scale = Vector2(1.6400096, 0.39999998)
+
+[node name="gyoza3" parent="." unique_id=862450528 instance=ExtResource("3_buvrw")]
+position = Vector2(2148, -852)
 
 [connection signal="body_entered" from="windzone" to="Player" method="_on_windzone_body_entered"]
 [connection signal="body_exited" from="windzone" to="Player" method="_on_windzone_body_exited"]

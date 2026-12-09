@@ -181,6 +181,7 @@ position = Vector2(3541, 178)
 [node name="Goal" type="Area2D" parent="." unique_id=193771158]
 position = Vector2(3707, -194)
 script = ExtResource("7_58u3k")
+next_scene = "uid://dk7l1lj1p56xs"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=2054551108]
 position = Vector2(24, 94)

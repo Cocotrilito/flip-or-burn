@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bsu51yfvirr"]
+
+[ext_resource type="Script" uid="uid://b0gbqddcueepd" path="res://scenes/breakable_ice.gd" id="1_ryo4k"]
+[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_svy2d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cl1lj"]
+size = Vector2(136, 133)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(150, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
+size = Vector2(142, 140)
+
+[node name="BreakableIce" type="StaticBody2D" unique_id=1084603138]
+script = ExtResource("1_ryo4k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=411361858]
+texture = ExtResource("2_svy2d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1243409260]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_cl1lj")
+
+[node name="FootSensor" type="Area2D" parent="." unique_id=1025433470]
+position = Vector2(0, -66)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FootSensor" unique_id=83084765]
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=289317205]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=2077281713]
+position = Vector2(-1, -2)
+shape = SubResource("RectangleShape2D_1hwe8")
