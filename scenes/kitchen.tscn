@@ -187,7 +187,7 @@ position = Vector2(24, 94)
 shape = SubResource("RectangleShape2D_ibrlr")
 
 [node name="Node2D" parent="." unique_id=1989815353 instance=ExtResource("9_mwmjw")]
-position = Vector2(404, -26)
+position = Vector2(471, -13)
 
 [node name="Node2D2" parent="." unique_id=1062489808 instance=ExtResource("9_mwmjw")]
 position = Vector2(1762, -423)
@@ -197,9 +197,6 @@ position = Vector2(1024, -16)
 
 [node name="Node2D4" parent="." unique_id=2137421477 instance=ExtResource("9_mwmjw")]
 position = Vector2(2815, -361)
-
-[node name="Node2D5" parent="." unique_id=435203053 instance=ExtResource("9_mwmjw")]
-position = Vector2(2998, -358)
 
 [connection signal="body_entered" from="DeathZone" to="DeathZone" method="_on_body_entered"]
 [connection signal="body_entered" from="Goal" to="Goal" method="_on_body_entered"]

@@ -11,6 +11,11 @@ var heat_side_1 = 0.0
 var heat_side_0 = 0.0
 var on_hot_surface = false
 
+# ice
+var in_wind := false
+
+
+
 @onready var trajectory_ray: RayCast2D = $TrajectoryRay
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -71,6 +76,11 @@ func _physics_process(delta):
 			bottom_side = 1 - bottom_side
 			print("cara de abajo", bottom_side)
 			sprite.flip_v = bottom_side == 1
+			
+		if in_wind:
+			velocity.x -= 500.0 * delta
+	if in_wind and not is_on_floor():
+		velocity.x -= 325.0 * delta
 	move_and_slide()
 	
 	trajectory_points.clear()
@@ -120,6 +130,10 @@ func _draw():
 		
 		draw_circle(trajectory_points[index], dot_size, dot_color)
 
+func _on_windzone_body_entered(body):
+	if body == self:
+		in_wind = true
 
-func _on_goal_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
+func _on_windzone_body_exited(body):
+	if body == self:
+		in_wind = false

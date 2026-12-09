@@ -95,8 +95,14 @@ disabled = true
 position = Vector2(-68, 604)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=631275358]
-position = Vector2(5.5, -35.25)
+position = Vector2(-95, -36)
 shape = SubResource("RectangleShape2D_1hwe8")
+
+[node name="WarningShadow" type="Sprite2D" parent="." unique_id=1774321450]
+visible = false
+position = Vector2(4, 638.5)
+scale = Vector2(1, 0.1015625)
+texture = ExtResource("1_wi3lh")
 
 [connection signal="body_entered" from="Blade/HitBox" to="." method="_on_hit_box_body_entered"]
 [connection signal="body_entered" from="Trigger" to="." method="_on_trigger_body_entered"]

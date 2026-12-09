@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dk7l1lj1p56xs"]
+
+[ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_ipvyg"]
+[ext_resource type="PackedScene" uid="uid://wqh51p4hm1n8" path="res://scenes/normal.tscn" id="2_sp1gv"]
+[ext_resource type="PackedScene" uid="uid://dute44wekbdpl" path="res://scenes/gyoza.tscn" id="3_buvrw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(522.7779, 309.5)
+
+[node name="Node2D" type="Node2D" unique_id=1380984815]
+
+[node name="Player" parent="." unique_id=651997628 instance=ExtResource("1_ipvyg")]
+position = Vector2(65, 497)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1781519539]
+position = Vector2(63, -180)
+process_callback = 0
+limit_left = 0
+limit_top = -9999904
+limit_right = 9999993
+limit_bottom = 10000096
+drag_vertical_enabled = true
+drag_top_margin = 1.0
+drag_bottom_margin = 1.0
+
+[node name="Normal" parent="." unique_id=991370493 instance=ExtResource("2_sp1gv")]
+position = Vector2(12, 573)
+
+[node name="Normal3" parent="." unique_id=1940190051 instance=ExtResource("2_sp1gv")]
+position = Vector2(529, 571)
+scale = Vector2(1.8, 1)
+
+[node name="Normal2" parent="." unique_id=485673035 instance=ExtResource("2_sp1gv")]
+position = Vector2(-352.00003, 557)
+scale = Vector2(1.0143497, -8.381846)
+
+[node name="windzone" type="Area2D" parent="." unique_id=1082976780]
+position = Vector2(529, 461)
+scale = Vector2(1.8, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="windzone" unique_id=441316980]
+position = Vector2(85.83325, -59.25)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="gyoza" parent="." unique_id=1949992438 instance=ExtResource("3_buvrw")]
+position = Vector2(341, 540)
+
+[connection signal="body_entered" from="windzone" to="Player" method="_on_windzone_body_entered"]
+[connection signal="body_exited" from="windzone" to="Player" method="_on_windzone_body_exited"]

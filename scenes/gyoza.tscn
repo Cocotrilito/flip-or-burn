@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dute44wekbdpl"]
+
+[ext_resource type="Script" uid="uid://baxqxill7h878" path="res://scenes/gyoza.gd" id="1_f325b"]
+[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="1_wiilk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
+size = Vector2(151, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(130, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvhpx"]
+size = Vector2(337, 37)
+
+[node name="gyoza" type="Node2D" unique_id=1949992438]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1995554508]
+script = ExtResource("1_f325b")
+
+[node name="HitBox" type="Area2D" parent="CharacterBody2D" unique_id=89923444]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/HitBox" unique_id=1504147384]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_1hwe8")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1962646670]
+position = Vector2(0, 0.5)
+scale = Vector2(1, 0.2890625)
+texture = ExtResource("1_wiilk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=142655618]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=218897048]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=177285026]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_qvhpx")
+
+[connection signal="body_entered" from="CharacterBody2D/HitBox" to="CharacterBody2D" method="_on_hit_box_body_entered"]
+[connection signal="body_entered" from="Trigger" to="CharacterBody2D" method="_on_trigger_body_entered"]
