@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnqd4hdqkh1jt"]
 
-[ext_resource type="Script" uid="uid://b16cjswtgwny0" path="res://scenes/falling_knife.gd" id="1_0pmop"]
+[ext_resource type="Script" uid="uid://b16cjswtgwny0" path="res://Scripts/falling_knife.gd" id="1_0pmop"]
 [ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="1_wi3lh"]
 
 [sub_resource type="Animation" id="Animation_0pmop"]

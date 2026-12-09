@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_hb1qy"]
 [ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_0hx7n"]
-[ext_resource type="Script" uid="uid://j6582gxbwe0a" path="res://scenes/death_zone.gd" id="3_gyppu"]
-[ext_resource type="Script" uid="uid://b42y7ky7ascu3" path="res://scenes/goal.gd" id="4_v15vx"]
+[ext_resource type="Script" uid="uid://j6582gxbwe0a" path="res://Scripts/death_zone.gd" id="3_gyppu"]
+[ext_resource type="Script" uid="uid://b42y7ky7ascu3" path="res://Scripts/goal.gd" id="4_v15vx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
 size = Vector2(792, 82)

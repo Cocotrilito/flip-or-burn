@@ -3,11 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_ipvyg"]
 [ext_resource type="PackedScene" uid="uid://wqh51p4hm1n8" path="res://scenes/normal.tscn" id="2_sp1gv"]
 [ext_resource type="PackedScene" uid="uid://dute44wekbdpl" path="res://scenes/gyoza.tscn" id="3_buvrw"]
+[ext_resource type="PackedScene" uid="uid://1vr77uamsot5" path="res://scenes/windzone.tscn" id="3_i0i1l"]
 [ext_resource type="PackedScene" uid="uid://82103oomsy5u" path="res://scenes/hot_2.tscn" id="4_husjh"]
 [ext_resource type="PackedScene" uid="uid://bsu51yfvirr" path="res://scenes/breakable_ice.tscn" id="5_c4248"]
+[ext_resource type="Script" uid="uid://b42y7ky7ascu3" path="res://Scripts/goal.gd" id="7_npr5r"]
+[ext_resource type="Script" uid="uid://j6582gxbwe0a" path="res://Scripts/death_zone.gd" id="8_cx14s"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
-size = Vector2(522.7779, 195.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cx14s"]
+size = Vector2(263.07178, 915.55273)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_3xuj1"]
 
 [node name="Node2D" type="Node2D" unique_id=1380984815]
 
@@ -39,10 +44,6 @@ scale = Vector2(1.8, 1)
 position = Vector2(1322, -146)
 scale = Vector2(0.6740111, 0.7740717)
 
-[node name="Normal12" parent="." unique_id=165549373 instance=ExtResource("2_sp1gv")]
-position = Vector2(596, -532)
-scale = Vector2(0.6740111, 0.7740717)
-
 [node name="Normal13" parent="." unique_id=180911103 instance=ExtResource("2_sp1gv")]
 position = Vector2(1205, -741)
 scale = Vector2(1.0170702, 0.8647302)
@@ -52,19 +53,14 @@ position = Vector2(-352.00003, 557)
 scale = Vector2(1.0143497, -31.741848)
 
 [node name="Normal9" parent="." unique_id=1821448945 instance=ExtResource("2_sp1gv")]
-position = Vector2(2401, 648.00006)
+position = Vector2(2452, 533.00006)
 scale = Vector2(1.0143497, -31.741848)
 
-[node name="windzone" type="Area2D" parent="." unique_id=1082976780]
+[node name="windzone" parent="." unique_id=1148259962 instance=ExtResource("3_i0i1l")]
 position = Vector2(529, 461)
-scale = Vector2(1.8, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="windzone" unique_id=441316980]
-position = Vector2(85.83325, -2.25)
-shape = SubResource("RectangleShape2D_mo03n")
 
 [node name="gyoza" parent="." unique_id=1949992438 instance=ExtResource("3_buvrw")]
-position = Vector2(779, 530)
+position = Vector2(963, 530)
 
 [node name="gyoza2" parent="." unique_id=97509903 instance=ExtResource("3_buvrw")]
 position = Vector2(2104, 148)
@@ -82,7 +78,7 @@ position = Vector2(2103, 180)
 scale = Vector2(5.064749, 2.6790931)
 
 [node name="Hot5" parent="." unique_id=1537319797 instance=ExtResource("4_husjh")]
-position = Vector2(1962, -1325.0001)
+position = Vector2(1963, -1316)
 scale = Vector2(1.3447489, 1.319093)
 
 [node name="BreakableIce" parent="." unique_id=1084603138 instance=ExtResource("5_c4248")]
@@ -93,6 +89,22 @@ position = Vector2(703, -79)
 
 [node name="BreakableIce3" parent="." unique_id=320682154 instance=ExtResource("5_c4248")]
 position = Vector2(967, -79)
+
+[node name="BreakableIce6" parent="." unique_id=2139239124 instance=ExtResource("5_c4248")]
+position = Vector2(577, -532)
+scale = Vector2(0.55999994, 0.3600012)
+
+[node name="BreakableIce7" parent="." unique_id=976183602 instance=ExtResource("5_c4248")]
+position = Vector2(846, -609)
+scale = Vector2(0.55999994, 0.3600012)
+
+[node name="BreakableIce8" parent="." unique_id=1100479701 instance=ExtResource("5_c4248")]
+position = Vector2(1110, -684)
+scale = Vector2(0.55999994, 0.3600012)
+
+[node name="BreakableIce9" parent="." unique_id=1643062470 instance=ExtResource("5_c4248")]
+position = Vector2(1741.0001, -550.00006)
+scale = Vector2(0.55999994, 0.3600012)
 
 [node name="BreakableIce4" parent="." unique_id=22810076 instance=ExtResource("5_c4248")]
 position = Vector2(1361, -1067)
@@ -105,5 +117,35 @@ scale = Vector2(1.6400096, 0.39999998)
 [node name="gyoza3" parent="." unique_id=862450528 instance=ExtResource("3_buvrw")]
 position = Vector2(2148, -852)
 
+[node name="windzone2" parent="." unique_id=1671091531 instance=ExtResource("3_i0i1l")]
+position = Vector2(317, -350)
+push_x = 325.0
+
+[node name="windzone3" parent="." unique_id=593836842 instance=ExtResource("3_i0i1l")]
+position = Vector2(1520, -856)
+
+[node name="Goal" type="Area2D" parent="." unique_id=14791910]
+position = Vector2(2440, -1689.0001)
+scale = Vector2(0.55999994, 0.3600012)
+script = ExtResource("7_npr5r")
+next_scene = "uid://dk7l1lj1p56xs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=39243633]
+position = Vector2(122.03516, 447.77588)
+shape = SubResource("RectangleShape2D_cx14s")
+
+[node name="Normal5" parent="." unique_id=1096770760 instance=ExtResource("2_sp1gv")]
+position = Vector2(2449, -1351)
+
+[node name="DeathZone" type="Area2D" parent="." unique_id=1408888040]
+position = Vector2(432, -41)
+script = ExtResource("8_cx14s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=1359436640]
+position = Vector2(0, 731)
+shape = SubResource("WorldBoundaryShape2D_3xuj1")
+
 [connection signal="body_entered" from="windzone" to="Player" method="_on_windzone_body_entered"]
 [connection signal="body_exited" from="windzone" to="Player" method="_on_windzone_body_exited"]
+[connection signal="body_entered" from="Goal" to="Goal" method="_on_body_entered"]
+[connection signal="body_entered" from="DeathZone" to="DeathZone" method="_on_body_entered"]

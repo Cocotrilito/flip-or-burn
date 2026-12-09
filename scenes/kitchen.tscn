@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dem7t2wn8a4v8"]
 
-[ext_resource type="Script" uid="uid://utb06pa7jxg2" path="res://scenes/kitchen.gd" id="1_2b6py"]
+[ext_resource type="Script" uid="uid://utb06pa7jxg2" path="res://Scripts/kitchen.gd" id="1_2b6py"]
 [ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_mrp8g"]
 [ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_2b6py"]
 [ext_resource type="PackedScene" uid="uid://b75n0qtrouggr" path="res://scenes/knife.tscn" id="4_ibrlr"]
 [ext_resource type="PackedScene" uid="uid://wqh51p4hm1n8" path="res://scenes/normal.tscn" id="4_v3ycp"]
-[ext_resource type="Script" uid="uid://j6582gxbwe0a" path="res://scenes/death_zone.gd" id="5_v3ycp"]
+[ext_resource type="Script" uid="uid://j6582gxbwe0a" path="res://Scripts/death_zone.gd" id="5_v3ycp"]
 [ext_resource type="PackedScene" uid="uid://82103oomsy5u" path="res://scenes/hot_2.tscn" id="6_g3o0j"]
-[ext_resource type="Script" uid="uid://b42y7ky7ascu3" path="res://scenes/goal.gd" id="7_58u3k"]
+[ext_resource type="Script" uid="uid://b42y7ky7ascu3" path="res://Scripts/goal.gd" id="7_58u3k"]
 [ext_resource type="PackedScene" uid="uid://dnqd4hdqkh1jt" path="res://scenes/FallingKnife.tscn" id="9_mwmjw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mrp8g"]

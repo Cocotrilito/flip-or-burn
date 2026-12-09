@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://1vr77uamsot5"]
+
+[ext_resource type="Script" uid="uid://due5d8whun88d" path="res://scenes/windzone.gd" id="1_pq3o4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(522.7779, 195.5)
+
+[node name="windzone" type="Area2D" unique_id=1148259962]
+scale = Vector2(1.8, 1)
+script = ExtResource("1_pq3o4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1722409287]
+position = Vector2(85.83325, -2.25)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="WindArrow" type="Label" parent="." unique_id=863530986]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

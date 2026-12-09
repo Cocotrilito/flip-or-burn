@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bsu51yfvirr"]
 
-[ext_resource type="Script" uid="uid://b0gbqddcueepd" path="res://scenes/breakable_ice.gd" id="1_ryo4k"]
+[ext_resource type="Script" uid="uid://b0gbqddcueepd" path="res://Scripts/breakable_ice.gd" id="1_ryo4k"]
 [ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_svy2d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cl1lj"]

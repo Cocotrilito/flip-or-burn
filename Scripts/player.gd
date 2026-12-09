@@ -12,7 +12,7 @@ var heat_side_0 = 0.0
 var on_hot_surface = false
 
 # ice
-var in_wind := false
+var wind_x:= 0.0
 
 
 
@@ -77,10 +77,11 @@ func _physics_process(delta):
 			print("cara de abajo", bottom_side)
 			sprite.flip_v = bottom_side == 1
 			
-		if in_wind:
-			velocity.x -= 500.0 * delta
-	if in_wind and not is_on_floor():
-		velocity.x -= 325.0 * delta
+	if is_on_floor():
+		velocity.x += signf(wind_x) * 500.0 * delta
+	else:
+		velocity.x += wind_x * delta
+	
 	move_and_slide()
 	
 	trajectory_points.clear()
@@ -129,11 +130,3 @@ func _draw():
 		var dot_color = Color(1.0, 0.8, 0.3, opacity_dots)
 		
 		draw_circle(trajectory_points[index], dot_size, dot_color)
-
-func _on_windzone_body_entered(body):
-	if body == self:
-		in_wind = true
-
-func _on_windzone_body_exited(body):
-	if body == self:
-		in_wind = false
