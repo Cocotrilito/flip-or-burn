@@ -16,6 +16,7 @@ var wind_x:= 0.0
 
 
 
+
 @onready var trajectory_ray: RayCast2D = $TrajectoryRay
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -130,3 +131,8 @@ func _draw():
 		var dot_color = Color(1.0, 0.8, 0.3, opacity_dots)
 		
 		draw_circle(trajectory_points[index], dot_size, dot_color)
+
+
+
+	
+	

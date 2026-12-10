@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bpilg2t4jtmpq"]
+
+[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="1_vsjfk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(499, 179)
+
+[sub_resource type="Animation" id="Animation_6negj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tray:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6lmva"]
+resource_name = "Tray"
+length = 2.5000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tray:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2666667, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(240, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_durlj"]
+_data = {
+&"RESET": SubResource("Animation_6negj"),
+&"Tray": SubResource("Animation_6lmva")
+}
+
+[node name="MovingTray" type="Node2D" unique_id=1208095712]
+
+[node name="Tray" type="AnimatableBody2D" parent="." unique_id=317531323]
+scale = Vector2(0.6, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Tray" unique_id=885270138]
+position = Vector2(251, 88)
+scale = Vector2(3.875, 1.40625)
+texture = ExtResource("1_vsjfk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tray" unique_id=1506263549]
+position = Vector2(251.5, 88.5)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=103236087]
+callback_mode_process = 0
+libraries/ = SubResource("AnimationLibrary_durlj")
+autoplay = &"Tray"

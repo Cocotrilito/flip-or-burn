@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cxtojqy7loixc"]
+
+[ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_rl0hd"]
+[ext_resource type="Script" uid="uid://bq2blroknlyl4" path="res://scenes/trays.gd" id="1_th3mh"]
+[ext_resource type="PackedScene" uid="uid://wqh51p4hm1n8" path="res://scenes/normal.tscn" id="2_l6w5a"]
+[ext_resource type="PackedScene" uid="uid://bpilg2t4jtmpq" path="res://scenes/moving_tray.tscn" id="3_fvqlk"]
+[ext_resource type="Script" uid="uid://j6582gxbwe0a" path="res://Scripts/death_zone.gd" id="4_l6w5a"]
+[ext_resource type="PackedScene" uid="uid://82103oomsy5u" path="res://scenes/hot_2.tscn" id="5_fvqlk"]
+[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="7_jdqx5"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fvqlk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(289.285, 20)
+
+[node name="trays" type="Node2D" unique_id=705103920]
+script = ExtResource("1_th3mh")
+
+[node name="Player" parent="." unique_id=651997628 instance=ExtResource("1_rl0hd")]
+position = Vector2(100, 501)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2059134270]
+position = Vector2(63, -180)
+process_callback = 0
+limit_left = 0
+limit_top = -9999904
+limit_right = 9999993
+limit_bottom = 10000096
+drag_vertical_enabled = true
+drag_top_margin = 1.0
+drag_bottom_margin = 1.0
+
+[node name="Normal" parent="." unique_id=991370493 instance=ExtResource("2_l6w5a")]
+position = Vector2(13, 578)
+
+[node name="Normal2" parent="." unique_id=1663194723 instance=ExtResource("2_l6w5a")]
+position = Vector2(1013, 578)
+
+[node name="MovingTray" parent="." unique_id=1208095712 instance=ExtResource("3_fvqlk")]
+position = Vector2(456, 579)
+
+[node name="MovingTray2" parent="." unique_id=852044217 instance=ExtResource("3_fvqlk")]
+position = Vector2(1603, 569)
+
+[node name="DeathZone" type="Area2D" parent="." unique_id=1986995249]
+position = Vector2(2, 0)
+script = ExtResource("4_l6w5a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=99730263]
+position = Vector2(0, 731)
+shape = SubResource("WorldBoundaryShape2D_fvqlk")
+
+[node name="Hot2" parent="." unique_id=1275312706 instance=ExtResource("5_fvqlk")]
+position = Vector2(2380, 606.00006)
+scale = Vector2(2.34439, 3.1521893)
+
+[node name="Normal3" parent="." unique_id=439680187 instance=ExtResource("2_l6w5a")]
+position = Vector2(2554, 591)
+scale = Vector2(1.9600048, 1.5108033)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1766031976]
+position = Vector2(2398, 591)
+scale = Vector2(1.9600048, 1.5108033)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1284881501]
+position = Vector2(279.33582, -7.2809143)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Hand" type="Node2D" parent="." unique_id=1887994112]
+position = Vector2(2593, 503)
+
+[node name="Sprite2D" type="Sprite2D" parent="Hand" unique_id=1154697240]
+texture = ExtResource("7_jdqx5")
+
+[connection signal="body_entered" from="DeathZone" to="DeathZone" method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
