@@ -14,7 +14,6 @@ size = Vector2(122, 73)
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=1656137729]
 script = ExtResource("1_7wcun")
-sink_time = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1410588754]
 texture = ExtResource("1_qi1wl")

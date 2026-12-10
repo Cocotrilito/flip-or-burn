@@ -19,4 +19,4 @@ func _on_area_2d_body_entered(body):
 	
 func _physics_process(delta):
 	if hand_moving:
-		hand.position.x += 110.0 * delta
+		hand.position.x += 250.0 * delta

@@ -128,7 +128,7 @@ position = Vector2(1520, -856)
 position = Vector2(2440, -1689.0001)
 scale = Vector2(0.55999994, 0.3600012)
 script = ExtResource("7_npr5r")
-next_scene = "uid://dk7l1lj1p56xs"
+next_scene = "uid://cxtojqy7loixc"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=39243633]
 position = Vector2(122.03516, 447.77588)
