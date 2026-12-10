@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://p5pqj84l5hyv"]
 
+[ext_resource type="Script" uid="uid://b2k7n0tb2cfyg" path="res://scenes/hand_boss.gd" id="1_4aea8"]
 [ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_5n6l3"]
 [ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_4aea8"]
 [ext_resource type="PackedScene" uid="uid://wqh51p4hm1n8" path="res://scenes/normal.tscn" id="3_kvsy0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
 size = Vector2(129, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
+size = Vector2(129, 75.08484)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvhpx"]
+size = Vector2(146, 49.051147)
 
 [sub_resource type="Animation" id="Animation_5n6l3"]
 length = 0.001
@@ -45,6 +52,7 @@ _data = {
 }
 
 [node name="HandBoss" type="Node2D" unique_id=1348163695]
+script = ExtResource("1_4aea8")
 
 [node name="Player" parent="." unique_id=651997628 instance=ExtResource("1_5n6l3")]
 position = Vector2(579, 533)
@@ -95,6 +103,18 @@ scale = Vector2(3.3199992, 1)
 position = Vector2(217, -33.5)
 scale = Vector2(1, 0.4609375)
 texture = ExtResource("2_4aea8")
+
+[node name="Slam" type="Area2D" parent="Hand" unique_id=1983468980]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hand/Slam" unique_id=537268961]
+position = Vector2(0.5, 27.542358)
+shape = SubResource("RectangleShape2D_1hwe8")
+
+[node name="stomp" type="Area2D" parent="Hand" unique_id=1227243265]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hand/stomp" unique_id=615824234]
+position = Vector2(0, -44.898193)
+shape = SubResource("RectangleShape2D_qvhpx")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1089472285]
 libraries/ = SubResource("AnimationLibrary_kvsy0")
