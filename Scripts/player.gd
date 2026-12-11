@@ -14,6 +14,9 @@ var on_hot_surface = false
 # ice
 var wind_x:= 0.0
 
+#boss fall
+var soy_slow_fall_left := 0.0
+
 
 
 
@@ -21,11 +24,17 @@ var wind_x:= 0.0
 @onready var sprite: Sprite2D = $Sprite2D
 
 func _physics_process(delta):
+	
+	var gravity := 2000.0
 	var direction = Input.get_axis("move_left", "move_right")
 
-	velocity.y += 2000.0 * delta
+	if soy_slow_fall_left > 0.0 and velocity.y >= 0.0:
+		gravity = 450.0
+		soy_slow_fall_left = maxf(0.0, soy_slow_fall_left - delta)
+	velocity.y += gravity * delta
 	
 	if is_on_floor():
+		
 		if on_hot_surface:
 			if bottom_side == 0:
 				heat_side_0 += delta
@@ -85,6 +94,10 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	
+	if is_on_floor():
+		soy_slow_fall_left = 0.0
+		
+	
 	trajectory_points.clear()
 	
 	on_hot_surface = false
@@ -132,7 +145,10 @@ func _draw():
 		
 		draw_circle(trajectory_points[index], dot_size, dot_color)
 
-
-
+func bounce_from_soy():
+	velocity.x = -240.0
+	velocity.y = -1400.0
+	soy_slow_fall_left = 0.35
+	
 	
 	

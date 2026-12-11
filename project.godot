@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="FlipOrBurn"
-run/main_scene="uid://cxtojqy7loixc"
+run/main_scene="uid://p5pqj84l5hyv"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
