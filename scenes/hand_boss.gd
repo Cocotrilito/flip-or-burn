@@ -6,8 +6,8 @@ var hits := 0
 var stomped_this_round := false
 
 
-# random knifes and gyozas
-@export var knife_scene: PackedScene
+# random gyozas
+
 @export var gyoza_scene: PackedScene
 
 
@@ -65,38 +65,56 @@ func _on_soy_bottle_right_body_entered(body):
 	$HandRight/slam_right.set_deferred("monitoring", true)
 	$HandRight/stomp.set_deferred("monitoring", true)
 	
-	await fight_hand(&"hand_r_slam")
+	await fight_hand(&"hand_r_aim", $hand_r_aimed)
 	
 	$HandRight.hide()
 	$HandRight/slam_right.set_deferred("monitoring", false)
 	$HandRight/stomp.set_deferred("monitoring", false)
 
 	
-func fight_hand(attack: StringName):
+func fight_hand(attack: StringName, hand: Node2D = null):
 	hits = 0
 	while hits < 3:
 		stomped_this_round = false
+		
+		if hand != null:
+			var target_x: float = clampf(
+				$Player.global_position.x,
+				$AimLeft.global_position.x,
+				$AimRight.global_position.x
+			)
+			hand.global_position.x = target_x
+			$AimWarning.global_position.x = target_x
+			$AimWarning.show()
+			
+			
 		animation_player.play(attack)
+		if hand != null:
+			await get_tree().create_timer(1.0).timeout
+			$AimWarning.hide()
 		await animation_player.animation_finished
 	
 
 func play_transition_attacks():
-	var attacks: Array[PackedScene] = [knife_scene, gyoza_scene]
-	attacks.shuffle()
-	
 	var spots := $TransitionSpawns.get_children()
 	spots.shuffle()
 	
-	for i in range(attacks.size()):
-		var hazard := attacks[i].instantiate() as Node2D
+	for i in range(2):
 		var spot := spots[i] as Marker2D
-		add_child(hazard)
-		hazard.global_position = spot.global_position
-		hazard.call("start_attack", $Player)
+		var warning := spot.get_node("Warning") as Label
+		
+		warning.show()
+		await get_tree().create_timer(0.8).timeout
+		warning.hide()
+		
+		var gyoza := gyoza_scene.instantiate() as Node2D
+		add_child(gyoza)
+		gyoza.global_position = spot.global_position
+		gyoza.call("start_attack", $Player)
 		
 		await  get_tree().create_timer(3.0).timeout
-		if is_instance_valid(hazard):
-			hazard.queue_free()
+		if is_instance_valid(gyoza):
+			gyoza.queue_free()
 		
 	
 		

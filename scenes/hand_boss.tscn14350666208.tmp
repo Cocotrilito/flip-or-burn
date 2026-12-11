@@ -1,0 +1,382 @@
+[gd_scene format=3 uid="uid://p5pqj84l5hyv"]
+
+[ext_resource type="Script" uid="uid://b2k7n0tb2cfyg" path="res://scenes/hand_boss.gd" id="1_4aea8"]
+[ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_5n6l3"]
+[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_4aea8"]
+[ext_resource type="PackedScene" uid="uid://wqh51p4hm1n8" path="res://scenes/normal.tscn" id="3_kvsy0"]
+[ext_resource type="PackedScene" uid="uid://dute44wekbdpl" path="res://scenes/gyoza.tscn" id="3_v1cdc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(129, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
+size = Vector2(147, 126.91528)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvhpx"]
+size = Vector2(152, 121.49152)
+
+[sub_resource type="Animation" id="Animation_5n6l3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(217, -33.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hand/slam/slam:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hand/stomp/stomp:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HandRight/stomp/stomp:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HandRight/slam_right/slam:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("hand_r_aimed:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(945, -33)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("hand_r_aimed:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-33.0]
+}
+
+[sub_resource type="Animation" id="Animation_kvsy0"]
+resource_name = "hand_r_slam"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HandRight:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.2, 2.7, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(945, -33), Vector2(945, -33), Vector2(945, 536), Vector2(945, 536), Vector2(945, -37)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HandRight/stomp/stomp:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.2, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, true, false, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HandRight/slam_right/slam:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 1.2, 2.71),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("hand_r_aimed:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 1.2, 2.7, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-33.0, -33.0, 539.0, 539.0, -36.0]
+}
+
+[sub_resource type="Animation" id="Animation_4aea8"]
+resource_name = "hand_slam"
+length = 3.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.2, 2.7, 3.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(217, -33.5), Vector2(217, -33.5), Vector2(217, 540), Vector2(217, 540), Vector2(217, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hand/slam/slam:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.01, 1.2, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hand/stomp/stomp:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 1.2, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, true, false, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kvsy0"]
+_data = {
+&"RESET": SubResource("Animation_5n6l3"),
+&"hand_r_slam": SubResource("Animation_kvsy0"),
+&"hand_slam": SubResource("Animation_4aea8")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n8twr"]
+size = Vector2(129, 43)
+
+[node name="HandBoss" type="Node2D" unique_id=1348163695]
+script = ExtResource("1_4aea8")
+gyoza_scene = ExtResource("3_v1cdc")
+
+[node name="Player" parent="." unique_id=651997628 instance=ExtResource("1_5n6l3")]
+position = Vector2(579, 533)
+scale = Vector2(0.7, 0.7)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=676279880]
+position = Vector2(578, 323)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=476929457]
+position = Vector2(217, 560)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1200247829]
+position = Vector2(0, 40)
+scale = Vector2(1, 0.375)
+texture = ExtResource("2_4aea8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=762589073]
+position = Vector2(-0.5, 40)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=135124255]
+position = Vector2(940, 560)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1059515525]
+position = Vector2(0, 40)
+scale = Vector2(1, 0.375)
+texture = ExtResource("2_4aea8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=930952221]
+position = Vector2(-0.5, 40)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Normal" parent="." unique_id=991370493 instance=ExtResource("3_kvsy0")]
+position = Vector2(22, 640)
+scale = Vector2(3.3199992, 1)
+
+[node name="Normal2" parent="." unique_id=405616594 instance=ExtResource("3_kvsy0")]
+position = Vector2(-74.99999, 633.00006)
+rotation = -1.5626556
+scale = Vector2(3.3199992, 1)
+
+[node name="Normal3" parent="." unique_id=950824493 instance=ExtResource("3_kvsy0")]
+position = Vector2(1162.9999, 643)
+rotation = -1.5626556
+scale = Vector2(3.3199992, 1)
+
+[node name="Hand" type="Sprite2D" parent="." unique_id=946593063]
+position = Vector2(217, -33.5)
+scale = Vector2(1, 0.4609375)
+texture = ExtResource("2_4aea8")
+
+[node name="stomp" type="Area2D" parent="Hand" unique_id=1983468980]
+
+[node name="stomp" type="CollisionShape2D" parent="Hand/stomp" unique_id=537268961]
+position = Vector2(-0.5, 1.6270981)
+shape = SubResource("RectangleShape2D_1hwe8")
+
+[node name="slam" type="Area2D" parent="Hand" unique_id=1227243265]
+
+[node name="slam" type="CollisionShape2D" parent="Hand/slam" unique_id=615824234]
+position = Vector2(-1, 11.932201)
+shape = SubResource("RectangleShape2D_qvhpx")
+disabled = true
+
+[node name="HandRight" type="Sprite2D" parent="." unique_id=268219608]
+position = Vector2(945, -33)
+scale = Vector2(1, 0.4609375)
+texture = ExtResource("2_4aea8")
+
+[node name="stomp" type="Area2D" parent="HandRight" unique_id=1077850275]
+
+[node name="stomp" type="CollisionShape2D" parent="HandRight/stomp" unique_id=115146474]
+position = Vector2(-0.5, 1.6270981)
+shape = SubResource("RectangleShape2D_1hwe8")
+
+[node name="slam_right" type="Area2D" parent="HandRight" unique_id=830231424]
+
+[node name="slam" type="CollisionShape2D" parent="HandRight/slam_right" unique_id=148187954]
+position = Vector2(-1, 11.932201)
+shape = SubResource("RectangleShape2D_qvhpx")
+disabled = true
+
+[node name="hand_r_aimed" type="Sprite2D" parent="." unique_id=1643599023]
+position = Vector2(945, -33)
+scale = Vector2(1, 0.4609375)
+texture = ExtResource("2_4aea8")
+
+[node name="stomp" type="Area2D" parent="hand_r_aimed" unique_id=623190614]
+
+[node name="stomp" type="CollisionShape2D" parent="hand_r_aimed/stomp" unique_id=362841181]
+position = Vector2(-0.5, 1.6270981)
+shape = SubResource("RectangleShape2D_1hwe8")
+disabled = true
+
+[node name="slam_right" type="Area2D" parent="hand_r_aimed" unique_id=1811537094]
+
+[node name="slam" type="CollisionShape2D" parent="hand_r_aimed/slam_right" unique_id=1224479341]
+position = Vector2(-1, 11.932201)
+shape = SubResource("RectangleShape2D_qvhpx")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1089472285]
+libraries/ = SubResource("AnimationLibrary_kvsy0")
+
+[node name="SoyBottleRight" type="Area2D" parent="." unique_id=1766271163]
+position = Vector2(939, 561)
+
+[node name="Sprite2D" type="Sprite2D" parent="SoyBottleRight" unique_id=1872673965]
+scale = Vector2(1, 0.1796875)
+texture = ExtResource("2_4aea8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SoyBottleRight" unique_id=238911584]
+position = Vector2(1, -10.5)
+shape = SubResource("RectangleShape2D_n8twr")
+
+[node name="Stain1" type="Sprite2D" parent="." unique_id=1806022419]
+position = Vector2(452, 143)
+texture = ExtResource("2_4aea8")
+
+[node name="TransitionSpawns" type="Node2D" parent="." unique_id=874453442]
+position = Vector2(577, 562)
+
+[node name="Spawn1" type="Marker2D" parent="TransitionSpawns" unique_id=2074055708]
+position = Vector2(-169, 15)
+
+[node name="Warning" type="Label" parent="TransitionSpawns/Spawn1" unique_id=2041164451]
+visible = false
+offset_top = -49.0
+offset_right = 40.0
+offset_bottom = -26.0
+text = "!"
+
+[node name="Spawn2" type="Marker2D" parent="TransitionSpawns" unique_id=1585591424]
+position = Vector2(10, 18)
+
+[node name="Warning" type="Label" parent="TransitionSpawns/Spawn2" unique_id=1699180795]
+visible = false
+offset_top = -49.0
+offset_right = 40.0
+offset_bottom = -26.0
+text = "!"
+
+[node name="Spawn3" type="Marker2D" parent="TransitionSpawns" unique_id=1024747301]
+position = Vector2(171, 18)
+
+[node name="Warning" type="Label" parent="TransitionSpawns/Spawn3" unique_id=657785823]
+visible = false
+offset_top = -49.0
+offset_right = 40.0
+offset_bottom = -26.0
+text = "!"
+
+[node name="AimLeft" type="Marker2D" parent="." unique_id=1892793849]
+position = Vector2(217, 576)
+
+[node name="AimRight" type="Marker2D" parent="." unique_id=1273797853]
+position = Vector2(941, 580)
+
+[node name="AimWarning" type="Label" parent="." unique_id=937432593]
+visible = false
+offset_left = 586.0
+offset_top = 539.0
+offset_right = 626.0
+offset_bottom = 562.0
+text = "!"
+
+[connection signal="body_entered" from="Hand/stomp" to="." method="_on_stomp_body_entered"]
+[connection signal="body_entered" from="Hand/slam" to="." method="_on_slam_body_entered"]
+[connection signal="body_entered" from="HandRight/stomp" to="." method="_on_stomp_body_entered"]
+[connection signal="body_entered" from="HandRight/slam_right" to="." method="_on_slam_body_entered"]
+[connection signal="body_entered" from="hand_r_aimed/stomp" to="." method="_on_stomp_body_entered"]
+[connection signal="body_entered" from="hand_r_aimed/slam_right" to="." method="_on_slam_body_entered"]
+[connection signal="body_entered" from="SoyBottleRight" to="." method="_on_soy_bottle_right_body_entered"]
