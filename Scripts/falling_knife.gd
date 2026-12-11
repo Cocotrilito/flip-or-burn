@@ -19,3 +19,6 @@ func _on_trigger_body_entered(body):
 	warning_shadow.hide()
 	$AnimationPlayer.play("Falling_Knife")
 		
+		
+func start_attack(player: Node2D):
+	_on_trigger_body_entered(player)

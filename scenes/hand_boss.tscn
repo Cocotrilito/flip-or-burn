@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://b2k7n0tb2cfyg" path="res://scenes/hand_boss.gd" id="1_4aea8"]
 [ext_resource type="PackedScene" uid="uid://1sv2qkp8clr0" path="res://scenes/player.tscn" id="1_5n6l3"]
 [ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_4aea8"]
+[ext_resource type="PackedScene" uid="uid://dnqd4hdqkh1jt" path="res://scenes/FallingKnife.tscn" id="2_13krj"]
 [ext_resource type="PackedScene" uid="uid://wqh51p4hm1n8" path="res://scenes/normal.tscn" id="3_kvsy0"]
+[ext_resource type="PackedScene" uid="uid://dute44wekbdpl" path="res://scenes/gyoza.tscn" id="3_v1cdc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
 size = Vector2(129, 52)
@@ -181,6 +183,8 @@ size = Vector2(129, 43)
 
 [node name="HandBoss" type="Node2D" unique_id=1348163695]
 script = ExtResource("1_4aea8")
+knife_scene = ExtResource("2_13krj")
+gyoza_scene = ExtResource("3_v1cdc")
 
 [node name="Player" parent="." unique_id=651997628 instance=ExtResource("1_5n6l3")]
 position = Vector2(579, 533)
@@ -280,6 +284,18 @@ shape = SubResource("RectangleShape2D_n8twr")
 [node name="Stain1" type="Sprite2D" parent="." unique_id=1806022419]
 position = Vector2(452, 143)
 texture = ExtResource("2_4aea8")
+
+[node name="TransitionSpawns" type="Node2D" parent="." unique_id=874453442]
+position = Vector2(577, 562)
+
+[node name="Spawn1" type="Marker2D" parent="TransitionSpawns" unique_id=2074055708]
+position = Vector2(-169, 15)
+
+[node name="Spawn2" type="Marker2D" parent="TransitionSpawns" unique_id=1585591424]
+position = Vector2(10, 18)
+
+[node name="Spawn3" type="Marker2D" parent="TransitionSpawns" unique_id=1024747301]
+position = Vector2(171, 18)
 
 [connection signal="body_entered" from="Hand/stomp" to="." method="_on_stomp_body_entered"]
 [connection signal="body_entered" from="Hand/slam" to="." method="_on_slam_body_entered"]

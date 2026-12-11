@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dute44wekbdpl"]
 
+[ext_resource type="Script" uid="uid://bd46xqxopfvfj" path="res://scenes/gyoza.gd" id="1_7e4uw"]
 [ext_resource type="Script" uid="uid://baxqxill7h878" path="res://Scripts/gyoza.gd" id="1_f325b"]
 [ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="1_wiilk"]
 
@@ -13,6 +14,7 @@ size = Vector2(130, 30)
 size = Vector2(398, 37)
 
 [node name="gyoza" type="Node2D" unique_id=1949992438]
+script = ExtResource("1_7e4uw")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1995554508]
 script = ExtResource("1_f325b")
