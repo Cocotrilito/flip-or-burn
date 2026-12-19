@@ -90,7 +90,6 @@ script = ExtResource("1_2b6py")
 position = Vector2(-361, 240)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=440669322]
-position = Vector2(63, -180)
 process_callback = 0
 limit_left = -757
 limit_top = -9999904

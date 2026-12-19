@@ -6,6 +6,11 @@ var jump_charge = 0.0
 var facing_direction = 1.0
 var trajectory_points = []
 
+var jumped_first_time = false
+var space_tween: Tween
+@onready var space: Sprite2D = get_node_or_null("../SPACE") as Sprite2D
+
+
 # calor
 var heat_side_1 = 0.0
 var heat_side_0 = 0.0
@@ -25,9 +30,35 @@ var soy_slow_fall_left := 0.0
 @onready var calor_abajo: Sprite2D = $Sprite2D/CalorAbajo
 
 @onready var trajectory_ray: RayCast2D = $TrajectoryRay
+
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite_rest_scale_y: float = sprite.scale.y
+var flip_tween: Tween
+
+@onready var player_collider: CollisionShape2D = $CollisionShape2D
+@onready var collider_rest_y: float = player_collider.position.y
+@onready var collider_rest_rotation: float = player_collider.rotation
+
+
+func _ready() -> void:
+	
+	if space == null:
+		return
+		
+	space.hide()
+	await get_tree().create_timer(0.4).timeout
+	if jumped_first_time:
+		return
+	space.modulate.a = 0.0
+	space.show()
+	space_tween = create_tween()
+	space_tween.tween_property(space, "modulate:a", 1.0, 0.2)
+	
+
 
 func _physics_process(delta):
+	
+	
 	
 	var gravity := 2000.0
 	var direction = Input.get_axis("move_left", "move_right")
@@ -75,10 +106,16 @@ func _physics_process(delta):
 			jump_charge = 0.0
 			bottom_side = 1 - bottom_side
 			print("cara de abajo", bottom_side)
-			var flipped :bool = bottom_side == 1	
-			sprite.flip_v = flipped
-			calor_arriba.flip_v = flipped
-			calor_abajo.flip_v = flipped
+
+			_animate_flip(bottom_side ==1)
+			if not jumped_first_time:
+				jumped_first_time = true
+				if space != null and space.visible:
+					if space_tween != null:
+						space_tween.kill()
+					space_tween = create_tween()
+					space_tween.tween_property(space, "modulate:a", 0.0, 0.15)
+					space_tween.tween_callback(space.hide)
 			
 	if is_on_floor():
 		velocity.x += signf(wind_x) * 500.0 * delta
@@ -154,5 +191,23 @@ func _update_heat_art():
 	calor_arriba.visible = arriba > 0
 	calor_abajo.visible = abajo > 0
 	
+func _animate_flip(flipped: bool):
+	if flip_tween != null:
+		flip_tween.kill()
 	
+	flip_tween = create_tween()
+	flip_tween.tween_property(sprite, "scale:y", sprite_rest_scale_y * 0.15, 0.07)
+	flip_tween.tween_callback(_set_sprite_flip.bind(flipped))
+	flip_tween.tween_property(sprite, "scale:y", sprite_rest_scale_y, 0.10)
+	
+func _set_sprite_flip(flipped: bool):
+	sprite.flip_v = flipped
+	calor_abajo.flip_v = flipped
+	calor_arriba.flip_v = flipped 
+	
+	var vertical_sign: float = -1.0 if flipped else 1.0
+	player_collider.position.y = collider_rest_y * vertical_sign
+	player_collider.rotation = collider_rest_rotation * vertical_sign
+
+
 	
