@@ -18,7 +18,11 @@ var wind_x:= 0.0
 var soy_slow_fall_left := 0.0
 
 
+@export var max_jump_x: float = 500.0
+@export var max_jump_y: float = -1200.0
 
+@onready var calor_arriba: Sprite2D = $Sprite2D/CalorArriba
+@onready var calor_abajo: Sprite2D = $Sprite2D/CalorAbajo
 
 @onready var trajectory_ray: RayCast2D = $TrajectoryRay
 @onready var sprite: Sprite2D = $Sprite2D
@@ -50,21 +54,7 @@ func _physics_process(delta):
 			get_tree().reload_current_scene()
 			return
 		
-		var current_heat 
-		
-		if bottom_side == 0:
-			current_heat = heat_side_0 
-		else:
-			current_heat = heat_side_1
-		
-		if current_heat < 2.0:
-			sprite.modulate = Color.WHITE
-		elif current_heat < 4.0:
-			sprite.modulate = Color.YELLOW
-		elif current_heat < 6.0:
-			sprite.modulate = Color.ORANGE
-		else:
-			sprite.modulate = Color.RED
+		_update_heat_art()
 		
 		
 		
@@ -80,12 +70,15 @@ func _physics_process(delta):
 			
 		if Input.is_action_just_released("jump"):
 			print(jump_charge)
-			velocity.y = lerp(-495, -1200,jump_charge / 0.5)
-			velocity.x = facing_direction * lerp(200, 500, jump_charge / 0.5)
+			velocity.y = lerpf(-495, max_jump_y,jump_charge / 0.5)
+			velocity.x = facing_direction * lerpf(200, max_jump_x, jump_charge / 0.5)
 			jump_charge = 0.0
 			bottom_side = 1 - bottom_side
 			print("cara de abajo", bottom_side)
-			sprite.flip_v = bottom_side == 1
+			var flipped :bool = bottom_side == 1	
+			sprite.flip_v = flipped
+			calor_arriba.flip_v = flipped
+			calor_abajo.flip_v = flipped
 			
 	if is_on_floor():
 		velocity.x += signf(wind_x) * 500.0 * delta
@@ -111,8 +104,8 @@ func _physics_process(delta):
 			
 	
 	if is_on_floor() and Input.is_action_pressed("jump") and jump_charge >= 0.05:
-		var jump_x = facing_direction * lerp(200.0, 500.0, jump_charge / 0.5)
-		var jump_y = lerp(-495.0, -1200.0, jump_charge / 0.5)
+		var jump_x = facing_direction * lerpf(200.0, max_jump_x, jump_charge / 0.5)
+		var jump_y = lerpf(-495.0, max_jump_y, jump_charge / 0.5)
 		
 		var previous_point = Vector2.ZERO
 		for i in range(1, 25):
@@ -122,15 +115,17 @@ func _physics_process(delta):
 			var point_x = jump_x * time
 			var point_y = jump_y * time + 0.5 * 2000.0 * time * time
 			
-			var current_point = Vector2(point_x, point_y)
+			var current_point:Vector2 = Vector2(point_x, point_y)
+			var world_point:Vector2 = global_position + current_point
 			
-			trajectory_ray.position = previous_point
-			trajectory_ray.target_position = current_point - previous_point
+			
+			trajectory_ray.global_position =  global_position + previous_point
+			trajectory_ray.target_position = trajectory_ray.to_local(world_point)
 			trajectory_ray.force_raycast_update()
 			
 			if trajectory_ray.is_colliding():
 				break
-			trajectory_points.append(current_point)
+			trajectory_points.append(to_local(world_point))
 			previous_point = current_point
 
 
@@ -139,16 +134,25 @@ func _physics_process(delta):
 func _draw():
 	for index in range(trajectory_points.size()):
 		var progress = float(index + 1) / 24.0
-		var dot_size = lerp(4.0, 1.5, progress)
-		var opacity_dots = 1.0 - max(0.0, (progress - 0.5) / 0.50)
-		var dot_color = Color(1.0, 0.8, 0.3, opacity_dots)
+		var dot_size := lerpf(1.5, 1, progress)
+		var opacity = 1.0 - maxf(0.0, (progress - 0.5) / 0.50)
+		var point: Vector2 = trajectory_points[index]
 		
-		draw_circle(trajectory_points[index], dot_size, dot_color)
-
+		
+		draw_circle(point, dot_size, Color(0.911, 0.544, 0.162, 1.0))
 func bounce_from_soy():
 	velocity.x = -240.0
 	velocity.y = -1400.0
 	soy_slow_fall_left = 0.35
+	
+func _update_heat_art():
+	var arriba := clampi(int(heat_side_1 / 2.0), 0,3)
+	var abajo := clampi(int(heat_side_0 / 2.0), 0,3)
+	
+	calor_arriba.frame_coords = Vector2i(arriba, 0)
+	calor_abajo.frame_coords = Vector2i(abajo, 1)
+	calor_arriba.visible = arriba > 0
+	calor_abajo.visible = abajo > 0
 	
 	
 	

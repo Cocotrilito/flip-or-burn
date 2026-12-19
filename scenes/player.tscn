@@ -1,19 +1,35 @@
 [gd_scene format=3 uid="uid://1sv2qkp8clr0"]
 
 [ext_resource type="Script" uid="uid://b6rmwmdxhu652" path="res://Scripts/player.gd" id="1_g2els"]
-[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://yi80pponhfc6" path="res://sprites/taiyaki_base.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://d2qniltn1m2wv" path="res://sprites/taiyaki_spritesheet.png" id="3_qhqgy"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_2b6py"]
-radius = 62.649822
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0hx7n"]
+radius = 5.0
+height = 22.0
 
 [node name="Player" type="CharacterBody2D" unique_id=651997628 groups=["Player"]]
 script = ExtResource("1_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2146326711]
-texture = ExtResource("2_qhqgy")
+texture_filter = 1
+texture = ExtResource("2_g2els")
+
+[node name="CalorArriba" type="Sprite2D" parent="Sprite2D" unique_id=1378924680]
+texture = ExtResource("3_qhqgy")
+hframes = 4
+vframes = 2
+frame = 1
+
+[node name="CalorAbajo" type="Sprite2D" parent="Sprite2D" unique_id=1451584765]
+texture = ExtResource("3_qhqgy")
+hframes = 4
+vframes = 2
+frame = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=159058714]
-position = Vector2(2, 0)
-shape = SubResource("CircleShape2D_2b6py")
+position = Vector2(3, 4)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_0hx7n")
 
 [node name="TrajectoryRay" type="RayCast2D" parent="." unique_id=831908933]
