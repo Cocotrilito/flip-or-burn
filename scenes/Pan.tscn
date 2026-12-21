@@ -17,7 +17,7 @@ size = Vector2(218.5, 76.5)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mo03n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
-size = Vector2(67, 208)
+size = Vector2(137.5, 46)
 
 [node name="Level1" type="Node2D" unique_id=1897652023]
 
@@ -30,8 +30,16 @@ position = Vector2(389, 356)
 scale = Vector2(0.27460647, 1.5693628)
 
 [node name="Normal4" parent="." unique_id=1504545392 instance=ExtResource("1_gyppu")]
-position = Vector2(769, 328)
+position = Vector2(762, 326)
 scale = Vector2(0.27460647, 1.5693628)
+
+[node name="Normal5" parent="." unique_id=1693079908 instance=ExtResource("1_gyppu")]
+position = Vector2(973, 187)
+scale = Vector2(0.27460647, 0.16936338)
+
+[node name="Normal6" parent="." unique_id=1910295039 instance=ExtResource("1_gyppu")]
+position = Vector2(1130, 175)
+scale = Vector2(0.27751875, 4.595232)
 
 [node name="Normal2" parent="." unique_id=1082854826 instance=ExtResource("1_gyppu")]
 position = Vector2(394, 468)
@@ -68,7 +76,7 @@ position = Vector2(1083, -520)
 shape = SubResource("RectangleShape2D_mo03n")
 
 [node name="hot_surface3" type="CollisionShape2D" parent="Hot" unique_id=490592472]
-position = Vector2(1465, -522)
+position = Vector2(1442, -523)
 shape = SubResource("RectangleShape2D_mo03n")
 
 [node name="DeathZone" type="Area2D" parent="." unique_id=1390187873]
@@ -85,7 +93,7 @@ script = ExtResource("4_v15vx")
 next_scene = "uid://dem7t2wn8a4v8"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=267090455]
-position = Vector2(24, 94)
+position = Vector2(79, -103)
 shape = SubResource("RectangleShape2D_1hwe8")
 
 [node name="Sprite2D3" type="Sprite2D" parent="." unique_id=348117721]

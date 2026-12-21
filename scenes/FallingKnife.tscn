@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dnqd4hdqkh1jt"]
 
 [ext_resource type="Script" uid="uid://b16cjswtgwny0" path="res://Scripts/falling_knife.gd" id="1_0pmop"]
-[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="1_wi3lh"]
+[ext_resource type="Texture2D" uid="uid://c7rygi65b1k14" path="res://sprites/knife .png" id="2_vf1ya"]
+[ext_resource type="Texture2D" uid="uid://c1m8aakvu0ee0" path="res://sprites/shadow knife.png" id="3_vf1ya"]
 
 [sub_resource type="Animation" id="Animation_0pmop"]
 resource_name = "Falling_Knife"
@@ -13,10 +14,10 @@ tracks/0/path = NodePath("Blade/HitBox/CollisionShape2D:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.13791871, 1.4974884, 2),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.13791871, 1.2333333, 1.48, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [true, false, false, true]
+"values": [true, false, false, true, true]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -28,7 +29,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.0062741265, 0.14430492, 1.486968, 2.0077205, 2.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, 8), Vector2(0, 587), Vector2(0, 587), Vector2(0, 8), Vector2(0, 0)]
+"values": [Vector2(0, 0), Vector2(0, 8), Vector2(0, 577), Vector2(0, 577), Vector2(0, 8), Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_vf1ya"]
@@ -68,7 +69,7 @@ _data = {
 size = Vector2(20, 68)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
-size = Vector2(9, 153.5)
+size = Vector2(46, 294.75)
 
 [node name="Node2D" type="Node2D" unique_id=1989815353]
 script = ExtResource("1_0pmop")
@@ -76,13 +77,20 @@ script = ExtResource("1_0pmop")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=504451138]
 libraries/ = SubResource("AnimationLibrary_ekteu")
 
+[node name="WarningShadow" type="Sprite2D" parent="." unique_id=1774321450]
+texture_filter = 1
+position = Vector2(-27, 637)
+scale = Vector2(2, 2)
+texture = ExtResource("3_vf1ya")
+
 [node name="Blade" type="Node2D" parent="." unique_id=1698262541]
 position = Vector2(0, -613.49176)
 
 [node name="Sprite2D" type="Sprite2D" parent="Blade" unique_id=2147110182]
+texture_filter = 1
 position = Vector2(0.5, 26.5)
-scale = Vector2(0.14843751, 0.5859375)
-texture = ExtResource("1_wi3lh")
+scale = Vector2(2, 2)
+texture = ExtResource("2_vf1ya")
 
 [node name="HitBox" type="Area2D" parent="Blade" unique_id=1371437561]
 
@@ -95,14 +103,8 @@ disabled = true
 position = Vector2(-68, 604)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=631275358]
-position = Vector2(-95, -36)
+position = Vector2(41, -107.625)
 shape = SubResource("RectangleShape2D_1hwe8")
-
-[node name="WarningShadow" type="Sprite2D" parent="." unique_id=1774321450]
-visible = false
-position = Vector2(4, 638.5)
-scale = Vector2(1, 0.1015625)
-texture = ExtResource("1_wi3lh")
 
 [connection signal="body_entered" from="Blade/HitBox" to="." method="_on_hit_box_body_entered"]
 [connection signal="body_entered" from="Trigger" to="." method="_on_trigger_body_entered"]

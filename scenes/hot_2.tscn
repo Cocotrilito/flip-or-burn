@@ -8,6 +8,7 @@ size = Vector2(131, 39)
 [node name="Hot2" type="StaticBody2D" unique_id=1275312706 groups=["hot_surface"]]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=64311730]
+visible = false
 position = Vector2(1, 10.000002)
 scale = Vector2(1.015625, 0.296875)
 texture = ExtResource("1_7bgd4")

@@ -1,24 +1,33 @@
 [gd_scene format=3 uid="uid://b75n0qtrouggr"]
 
-[ext_resource type="Texture2D" uid="uid://bj534ked1sbdk" path="res://icon.svg" id="1_ufhdc"]
+[ext_resource type="Texture2D" uid="uid://c7rygi65b1k14" path="res://sprites/knife .png" id="1_ufhdc"]
+[ext_resource type="Texture2D" uid="uid://c1m8aakvu0ee0" path="res://sprites/shadow knife.png" id="2_syuqf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
-size = Vector2(58, 128)
+size = Vector2(58, 82)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1hwe8"]
 size = Vector2(35, 151)
 
 [node name="Knife" type="Node2D" unique_id=1148894466]
 
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1697443659]
+visible = false
+texture_filter = 1
+position = Vector2(-23, 35)
+scale = Vector2(2, 2)
+texture = ExtResource("2_syuqf")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1426067161]
-position = Vector2(2, 1)
-scale = Vector2(0.44, 1)
+texture_filter = 1
+position = Vector2(8, 1)
+scale = Vector2(2, 2)
 texture = ExtResource("1_ufhdc")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1901025912]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1745640428]
-position = Vector2(1, 1)
+position = Vector2(1, -5)
 shape = SubResource("RectangleShape2D_mo03n")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=504432068]
