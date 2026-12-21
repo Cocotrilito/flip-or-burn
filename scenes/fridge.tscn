@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bsu51yfvirr" path="res://scenes/breakable_ice.tscn" id="5_c4248"]
 [ext_resource type="Script" uid="uid://b42y7ky7ascu3" path="res://Scripts/goal.gd" id="7_npr5r"]
 [ext_resource type="Script" uid="uid://j6582gxbwe0a" path="res://Scripts/death_zone.gd" id="8_cx14s"]
+[ext_resource type="Script" uid="uid://cd5l5bi0bd71w" path="res://scenes/camera_2d.gd" id="10_mq0tr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cx14s"]
 size = Vector2(263.07178, 915.55273)
@@ -54,7 +55,7 @@ position = Vector2(984.00006, 1392)
 position = Vector2(2239, 1221)
 
 [node name="gyoza2" parent="." unique_id=97509903 instance=ExtResource("3_buvrw")]
-position = Vector2(2104, 148)
+position = Vector2(2254, 474.99997)
 scale = Vector2(1, 0.9978694)
 
 [node name="Hot2" parent="." unique_id=1275312706 instance=ExtResource("4_husjh")]
@@ -124,9 +125,9 @@ process_callback = 0
 limit_left = 0
 limit_top = 0
 limit_right = 2462
-limit_bottom = 1647
-drag_vertical_enabled = true
+limit_bottom = 1556
 drag_top_margin = 1.0
+script = ExtResource("10_mq0tr")
 
 [connection signal="body_entered" from="windzone" to="Player" method="_on_windzone_body_entered"]
 [connection signal="body_exited" from="windzone" to="Player" method="_on_windzone_body_exited"]
