@@ -9,7 +9,9 @@ func _physics_process(delta):
 	
 	if is_on_floor():
 		velocity.x = 0.0
-		attacking = false
+		if attacking:
+			$Sprite2D.frame = 1
+			attacking = false
 
 
 func _on_trigger_body_entered(body):

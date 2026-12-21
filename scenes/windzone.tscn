@@ -1,9 +1,52 @@
 [gd_scene format=3 uid="uid://1vr77uamsot5"]
 
 [ext_resource type="Script" uid="uid://due5d8whun88d" path="res://scenes/windzone.gd" id="1_pq3o4"]
+[ext_resource type="Texture2D" uid="uid://dx077eqlf5smn" path="res://sprites/FANSpritesheet.png" id="2_gstxk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
 size = Vector2(522.7779, 195.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilvru"]
+atlas = ExtResource("2_gstxk")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fe0h"]
+atlas = ExtResource("2_gstxk")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l3a2"]
+atlas = ExtResource("2_gstxk")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mo03n"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ilvru")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fe0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l3a2")
+}],
+"loop": 1,
+"name": &"fan",
+"speed": 24.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gstxk"]
+size = Vector2(82.36114, 97)
 
 [node name="windzone" type="Area2D" unique_id=1148259962]
 scale = Vector2(1.8, 1)
@@ -16,6 +59,20 @@ shape = SubResource("RectangleShape2D_mo03n")
 [node name="WindArrow" type="Label" parent="." unique_id=863530986]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=513144797]
+texture_filter = 1
+position = Vector2(330.00003, 0)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_mo03n")
+animation = &"fan"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=102009304]
+position = Vector2(343.33334, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=643853684]
+position = Vector2(-7.2222257, -2)
+shape = SubResource("RectangleShape2D_gstxk")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
