@@ -6,6 +6,7 @@
 <p>
   <a href="https://cocotrilo.itch.io/flip-or-burn">
     <img alt="Play on itch.io" src="https://img.shields.io/badge/Play-itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white">
+    
   </a>
   <img alt="Made with Godot 4" src="https://img.shields.io/badge/Engine-Godot%204-478CBF?style=for-the-badge&logo=godotengine&logoColor=white">
   <img alt="Pixel art made in LibreSprite" src="https://img.shields.io/badge/Pixel%20art-LibreSprite-725BA0?style=for-the-badge">
