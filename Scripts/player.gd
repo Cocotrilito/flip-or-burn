@@ -122,6 +122,12 @@ func _physics_process(delta):
 	else:
 		velocity.x += wind_x * delta
 	
+	var left_looking: bool = facing_direction < 0.0
+	sprite.flip_h = left_looking
+	calor_abajo.flip_h = left_looking
+	calor_arriba.flip_h = left_looking
+	
+	
 	move_and_slide()
 	
 	if is_on_floor():

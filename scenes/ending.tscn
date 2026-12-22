@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://b8kvvu8s6fu1u"]
+
+[ext_resource type="Texture2D" uid="uid://d4ayn66dr415l" path="res://sprites/Ending.png" id="1_mqjok"]
+
+[sub_resource type="Animation" id="Animation_fyrdv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TEXT:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Button:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_2x1jc"]
+resource_name = "new_animation"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.1, 0, 0.53333336, 1.0333333, 1.28, 1.7333333, 2.1, 2.5333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3, 4, 5, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TEXT:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Button:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nfmnx"]
+_data = {
+&"RESET": SubResource("Animation_fyrdv"),
+&"new_animation": SubResource("Animation_2x1jc")
+}
+
+[sub_resource type="SystemFont" id="SystemFont_mo03n"]
+
+[node name="ending" type="Node2D" unique_id=238706318]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1695060691]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("1_mqjok")
+centered = false
+hframes = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2113722973]
+libraries/ = SubResource("AnimationLibrary_nfmnx")
+autoplay = &"new_animation"
+
+[node name="TEXT" type="Label" parent="." unique_id=1247182842]
+visible = false
+offset_left = 39.0
+offset_top = 312.0
+offset_right = 461.0
+offset_bottom = 507.0
+theme_override_fonts/font = SubResource("SystemFont_mo03n")
+theme_override_font_sizes/font_size = 70
+text = "Gyarados!?
+"
+
+[node name="Button" type="Label" parent="." unique_id=934377665]
+visible = false
+offset_left = 94.0
+offset_top = 394.0
+offset_right = 339.0
+offset_bottom = 457.0
+theme_override_font_sizes/font_size = 45
+text = "Main Menu"

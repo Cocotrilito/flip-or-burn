@@ -9,16 +9,35 @@ var stomped_this_round := false
 # random gyozas
 
 @export var gyoza_scene: PackedScene
+@export var ending_scene: PackedScene
+
+
+#chef bro
+@onready var chef: Sprite2D = $Chef
 
 
 
 func _ready():
+	chef.frame = 0
+	
+	
 	$HandRight.hide()
+	$hand_r_aimed.hide()
+	$hand_r_aimed/stomp.monitoring = false
+	$hand_r_aimed/stomp.monitoring = false
+	$hand_r_aimed/slam_right.monitoring = false
+	
 	$HandRight/slam_right.set_deferred("monitoring", false)
 	$HandRight/stomp.set_deferred("monitoring", false)
+	
 	$SoyBottleRight.hide()
 	$SoyBottleRight.monitoring = false
-	$Stain1.hide()
+	
+	$SoyBottleLeft.hide()
+	$SoyBottleLeft.monitoring = false
+	
+	
+	
 	
 	await fight_hand(&"hand_slam")
 	
@@ -56,20 +75,33 @@ func _on_soy_bottle_right_body_entered(body):
 	$SoyBottleRight.hide()
 	$SoyBottleRight.set_deferred("monitoring", false)
 	player.call("bounce_from_soy")
-	$Stain1.show()
+	chef.frame = 1
 	
 	await get_tree().create_timer(1.5).timeout
 	await play_transition_attacks()
+	
+	
+	$hand_r_aimed/stomp.set_deferred("monitoring", true)
+	$hand_r_aimed/slam_right.set_deferred("monitoring", true)
+	
+	await fight_hand(&"hand_r_aim", $hand_r_aimed)
+	
+	$hand_r_aimed.hide()
+	$hand_r_aimed/stomp.set_deferred("monitoring", false)
+	$hand_r_aimed/slam_right.set_deferred("monitoring", false)
 	
 	$HandRight.show()
 	$HandRight/slam_right.set_deferred("monitoring", true)
 	$HandRight/stomp.set_deferred("monitoring", true)
 	
-	await fight_hand(&"hand_r_aim", $hand_r_aimed)
+	await fight_hand(&"hand_r_slam")
 	
 	$HandRight.hide()
 	$HandRight/slam_right.set_deferred("monitoring", false)
 	$HandRight/stomp.set_deferred("monitoring", false)
+	
+	$SoyBottleLeft.show()
+	$SoyBottleLeft.set_deferred("monitoring", true)
 
 	
 func fight_hand(attack: StringName, hand: Node2D = null):
@@ -101,7 +133,7 @@ func play_transition_attacks():
 	
 	for i in range(2):
 		var spot := spots[i] as Marker2D
-		var warning := spot.get_node("Warning") as Label
+		var warning := spot.get_node("Warning") as Sprite2D
 		
 		warning.show()
 		await get_tree().create_timer(0.8).timeout
@@ -118,3 +150,26 @@ func play_transition_attacks():
 		
 	
 		
+
+
+func _on_soy_bottle_left_body_entered(body: Node2D) -> void:
+	var player := body as CharacterBody2D
+	if player == null or player != $Player or not $SoyBottleLeft.visible:
+		return
+
+	
+	$SoyBottleLeft.hide()
+	$SoyBottleLeft.set_deferred("monitoring", false)
+	player.call("bounce_from_soy")
+	player.velocity.x = absf(player.velocity.x)
+	
+	chef.frame = 2
+	
+	await get_tree().create_timer(2.5).timeout
+	get_tree().change_scene_to_packed(ending_scene)
+	
+func _physics_process(delta: float) -> void:
+	if $SoyBottleLeft.visible and $SoyBottleLeft.overlaps_body($Player):
+		_on_soy_bottle_left_body_entered($Player)
+	
+	
