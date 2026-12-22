@@ -57,6 +57,7 @@ position = Vector2(85.83325, -2.25)
 shape = SubResource("RectangleShape2D_mo03n")
 
 [node name="WindArrow" type="Label" parent="." unique_id=863530986]
+visible = false
 offset_right = 40.0
 offset_bottom = 23.0
 

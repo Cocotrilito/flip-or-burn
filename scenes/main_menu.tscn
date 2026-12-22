@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bwimd18dofy1q"]
+
+[ext_resource type="Script" uid="uid://cfggl3t6yh5ho" path="res://scenes/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://c224dlp6se0va" path="res://sprites/MainMenu.png" id="1_l6cm7"]
+[ext_resource type="FontFile" uid="uid://cye7kejp8hr74" path="res://FONT/PixelifySans-VariableFont_wght.ttf" id="2_ekxnf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f2eiq"]
+bg_color = Color(0.63529414, 0.31764707, 0.3019608, 1)
+
+[node name="mainmenu" type="Node2D" unique_id=2033492729]
+script = ExtResource("1_bqqt6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=973089287]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("1_l6cm7")
+centered = false
+
+[node name="Start" type="Button" parent="." unique_id=1575103994]
+texture_filter = 1
+offset_left = 995.0
+offset_top = 519.0
+offset_right = 1145.0
+offset_bottom = 592.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_f2eiq")
+text = "PLAY"
+
+[node name="Label" type="Label" parent="." unique_id=295995135]
+texture_filter = 1
+offset_left = 27.0
+offset_top = 9.0
+offset_right = 378.0
+offset_bottom = 252.0
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 100
+text = "FLIP OR
+BURN"
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
