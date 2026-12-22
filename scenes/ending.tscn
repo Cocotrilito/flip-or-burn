@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b8kvvu8s6fu1u"]
 
+[ext_resource type="Script" uid="uid://ch1jflajbi5xr" path="res://scenes/ending.gd" id="1_2x1jc"]
 [ext_resource type="Texture2D" uid="uid://d4ayn66dr415l" path="res://sprites/Ending.png" id="1_mqjok"]
 [ext_resource type="FontFile" uid="uid://cye7kejp8hr74" path="res://FONT/PixelifySans-VariableFont_wght.ttf" id="2_fyrdv"]
 
@@ -116,6 +117,7 @@ _data = {
 bg_color = Color(0.18814984, 0.17149949, 0.33704498, 1)
 
 [node name="ending" type="Node2D" unique_id=238706318]
+script = ExtResource("1_2x1jc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1695060691]
 texture_filter = 1
@@ -163,3 +165,5 @@ theme_override_fonts/font = ExtResource("2_fyrdv")
 theme_override_font_sizes/font_size = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_mo03n")
 text = "Main Menu"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
